@@ -4,4 +4,5 @@ import FinanceApp from './finance-app';
 import './globals.css';
 import './refinement.css';
 import './current-layout.css';
+import './motion-budget.css';
 createRoot(document.getElementById('root')!).render(<><FinanceApp /><IconHints/></>);

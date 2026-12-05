@@ -1,3 +1,4 @@
+import './motion-budget.test';
 import {transactionDisplay} from '../lib/transaction-edit';
 import {entriesForBudget} from '../lib/finance';
 import {today} from '../lib/finance';

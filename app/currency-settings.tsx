@@ -8,7 +8,7 @@ import {rateInput} from '@/lib/currency-input';import {recordRateUpdate} from '@
 export function CurrencySettings({data,onSave,onClose}:{data:State;onSave:(s:State)=>Promise<void>;onClose:()=>void}){
  const [list,setList]=useState(()=>visibleCurrencies(data)),[primary,setPrimary]=useState(data.display),[rates,setRates]=useState<Rates>({...data.rates}),[provider,setProvider]=useState(data.rateProvider||'exchange'),[url,setUrl]=useState(customRateUrl),[date,setDate]=useState(data.rates.date),[quantity,setQuantity]=useState('1'),[adding,setAdding]=useState(false),[managing,setManaging]=useState(false),[replacing,setReplacing]=useState<Currency|null>(null),[manual,setManual]=useState(false),[refreshed,setRefreshed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [rateText,setRateText]=useState<Record<string,string>>(()=>Object.fromEntries(allCurrencies.map(c=>[c,String(data.rates[c]??'')])));
- const number=(value:number|null|undefined)=>value==null?'—':new Intl.NumberFormat(localeCode(),{maximumFractionDigits:3}).format(value);
+ const number=(value:number|null|undefined)=>value==null?'—':new Intl.NumberFormat(localeCode(),{maximumFractionDigits:3}).formatToParts(value).map(p=>p.type==='group'?'\u202f':p.value).join('');
  const previewRates={...rates};for(const c of list)if(c!=='THB'){try{previewRates[c]=rateInput(rateText[c]||'')}catch{previewRates[c]=null}}
  function choose(c:Currency){setList(old=>replacing?old.map(v=>v===replacing?c:v):[...old,c]);if(primary===replacing)setPrimary(c);setReplacing(null);setAdding(false)}
  function hide(c:Currency){if(list.length===1)return;const next=list.filter(v=>v!==c);setList(next);if(primary===c)setPrimary(next[0])}

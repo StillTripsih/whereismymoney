@@ -24,6 +24,7 @@ export type Rates = {
 } & Partial<Record<Currency,number|null>>;
 export type BudgetCreationRecord={id:string;budgetId:string;name:string;amount:number;currency:Currency;created:string;rates:Rates};
 export type Entry = {
+ budgetDelta?:number;budgetAdjustment?:'add'|'subtract'|'reconcile';
   budgetTopUp?:true;
   budgetName?:string;
   id: string;
@@ -46,6 +47,7 @@ export function entriesForBudget(entries: Entry[], budgetId: string) {
   return budgetId === ALL_BUDGETS_ID ? entries : entries.filter(entry => entryBudgetId(entry) === budgetId);
 }
 export type State = {
+ dailyBudgetPlans?:import('./budget-motion').DailyPlan[];
   budgetHistory?:BudgetCreationRecord[];
   language?: Language;
   languagePacks?: LanguagePack[];
@@ -132,7 +134,7 @@ export function money(n: number | null, c: Currency) {
     : new Intl.NumberFormat(localeCode(), {
         maximumFractionDigits: c==='THB'?0:2,
         minimumFractionDigits: 0,
-      }).format(n) +
+      }).formatToParts(n).map(p=>p.type==='group'?'\u202f':p.value).join('') +
         ' ' +
         symbols[c];
 }
@@ -430,6 +432,7 @@ function validRates(r: any) {
   );
 }
 export function validateState(s: any): State {
+ if(s.dailyBudgetPlans!==undefined&&(!Array.isArray(s.dailyBudgetPlans)||s.dailyBudgetPlans.length>100000||new Set(s.dailyBudgetPlans.map((p:any)=>p.budgetId+'|'+p.date)).size!==s.dailyBudgetPlans.length||s.dailyBudgetPlans.some((p:any)=>!p||typeof p.budgetId!=='string'||!validDate(p.date)||!Number.isFinite(p.amount)||p.amount<0||p.amount>1e12||!allCurrencies.includes(p.currency))))throw Error('Проверьте историю дневного плана');
  if(s?.budgetHistory!==undefined&&(!Array.isArray(s.budgetHistory)||s.budgetHistory.length>100000||new Set(s.budgetHistory.map((e:any)=>e?.id)).size!==s.budgetHistory.length||s.budgetHistory.some((e:any)=>!e||typeof e.id!=='string'||!e.id||e.id.length>80||typeof e.budgetId!=='string'||!e.budgetId||e.budgetId.length>80||typeof e.name!=='string'||!e.name.trim()||e.name.length>80||!Number.isFinite(e.amount)||Math.abs(e.amount)>1e12||Math.abs(e.amount*100-Math.round(e.amount*100))>.001||!allCurrencies.includes(e.currency)||typeof e.created!=='string'||!Number.isFinite(Date.parse(e.created))||!validRates(e.rates))))throw Error(tr('Некорректная история бюджетов'));
 
  if(s?.enabledCurrencies!==undefined&&(!Array.isArray(s.enabledCurrencies)||!s.enabledCurrencies.length||s.enabledCurrencies.length>allCurrencies.length||new Set(s.enabledCurrencies).size!==s.enabledCurrencies.length||s.enabledCurrencies.some((c:any)=>!allCurrencies.includes(c))||!s.enabledCurrencies.includes(s.display)))throw Error(tr('Проверьте список валют'));
@@ -504,6 +507,8 @@ export function validateState(s: any): State {
       !allCurrencies.includes(e.currency) ||
       !['expense', 'income'].includes(e.kind) ||
       (e.budgetTopUp!==undefined&&(e.budgetTopUp!==true||e.kind!=='income')) ||
+      (e.budgetAdjustment!==undefined&&e.budgetDelta===undefined) ||
+      (e.budgetDelta!==undefined&&(!e.budgetTopUp||!['add','subtract','reconcile'].includes(e.budgetAdjustment)||!Number.isFinite(e.budgetDelta)||Math.abs(Math.abs(e.budgetDelta)-e.amount)>.001)) ||
       (e.budgetName!==undefined&&(typeof e.budgetName!=='string'||e.budgetName.length>80)) ||
       !ids.has(e.category) ||
       !validDate(e.date) ||
@@ -543,8 +548,8 @@ export function exportText(s: State) {
     text +=
       [
         e.date,
-        e.budgetTopUp ? 'ПОПОЛНЕНИЕ БЮДЖЕТА' : e.kind === 'expense' ? 'РАСХОД' : 'ДОХОД',
-        e.amount + ' ' + e.currency,
+        e.budgetAdjustment ? 'КОРРЕКТИРОВКА БЮДЖЕТА' : e.budgetTopUp ? 'ПОПОЛНЕНИЕ БЮДЖЕТА' : e.kind === 'expense' ? 'РАСХОД' : 'ДОХОД',
+        (e.budgetDelta??e.amount) + ' ' + e.currency,
         cat.get(e.category),
         JSON.stringify(e.note),
         'id=' + e.id,

@@ -120,3 +120,8 @@ Release verification: commit a5db3bb8291b031e88b54a797a93895e69e78ff5; GitHub Ac
 
 
 Budget picker / currency UI: shared budget choices now show live per-budget balances in each original currency, including credits and missing-rate dashes; all-budgets option shows converted total. Balance calculation memoized by state/day. Currency management entry remains only in wallet; removed duplicate general-settings entry and its empty grid row. Currency sheet uses compact selected tabs, native provider/date fields instead of nested modal pickers, header save action, and compact add/remove/change controls. Added restrained user-accent gradient lighting across pages and sheets. 104 tests, TypeScript and clean build passed; real browser/phone visual, native date and live rate API checks unverified. Records, funding ledger, keys and application origin unchanged.
+
+Release verification: d318b8972a9d8c9805bd446627d933c9c63fd9c5; Actions 46148047242 succeeded. Seven public files HTTP200 matched checked build (copied favicon canonical LF); worker behavior/assets/cache 40c631adff09 verified. 104 tests, TypeScript and production build passed. Before-change tag before-currency-picker-a5db3bb8; local backup C:/Users/Evgen/Documents/WEB APPS/wimm-picker-currency-backup-1795871118993/. Browser/phone appearance, native controls and real rate provider remain unverified.
+
+
+2026-12-05 — WIMM motion/budget revision. See docs/WIMM_V1_CHANGELOG.md. 110 tests, TypeScript, clean production build and SSR screen checks passed. Real Safari/PWA checks unavailable; publication verification tracked separately.

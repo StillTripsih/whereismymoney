@@ -1,3 +1,4 @@
+import {captureDailyPlans} from '@/lib/budget-motion';
 import {recordNewBudgets} from '@/lib/budget-history';
 import {AnalysisPanel} from './analysis-panel';
 import {createPortal} from 'react-dom';
@@ -167,8 +168,8 @@ export default function FinanceApp() {
         .catch((e) => setError(tr(e.message)));
     }
     loadState()
-      .then((s) => {
-        setData(s); registerLanguagePacks(s.languagePacks||[]);if(s.language)setLanguage(s.language);
+      .then(async (s) => {
+        const captured=captureDailyPlans(s);if(captured!==s)s=await saveState(captured,s.revision);setData(s); registerLanguagePacks(s.languagePacks||[]);if(s.language)setLanguage(s.language);
         setDisplay(s.display);
         setReady(true);
       })
@@ -273,6 +274,7 @@ export default function FinanceApp() {
     setSaving(true);
     try {
       if(next.rateHistory===data.rateHistory&&JSON.stringify(next.rates)!==JSON.stringify(data.rates))next={...next,rateHistory:[...(data.rateHistory||[]),{rates:next.rates,updated:new Date().toISOString()}]};
+      if(next.dailyBudgetPlans===data.dailyBudgetPlans)next={...next,dailyBudgetPlans:captureDailyPlans(data).dailyBudgetPlans};next=captureDailyPlans(next);
       const saved = await saveState(next, data.revision);
       setData(saved);
       setError('');
@@ -281,6 +283,7 @@ export default function FinanceApp() {
       setSaving(false);
     }
   }
+  useEffect(()=>{if(!ready)return;const next=captureDailyPlans(data,currentDay);if(next!==data)persist(next).catch(()=>{})},[ready,currentDay]);
   async function saveEntries(entries: Entry[], oldId?: string) {
     if(oldId) {
       await persist({...data,display,entries:[...data.entries.filter(e=>e.id!==oldId),...entries]});
@@ -500,7 +503,7 @@ export default function FinanceApp() {
                     data.categories.find((c) => c.id === e.category)?.name}
               </small>
             </span>
-            <span className="entry-money">{e.kind==='income'?'+':''}{new Intl.NumberFormat(localeCode(),{maximumFractionDigits:display==='THB'?0:2}).format(convert(e.amount,e.currency,display,data.rates)??e.amount)}<small className="entry-currency">{symbols[convert(e.amount,e.currency,display,data.rates)===null?e.currency:display]}</small></span>
+            <span className="entry-money">{e.kind==='income'?'+':''}{new Intl.NumberFormat(localeCode(),{maximumFractionDigits:display==='THB'?0:2}).formatToParts(convert(e.amount,e.currency,display,data.rates)??e.amount).map(p=>p.type==='group'?'\u202f':p.value).join('')}<small className="entry-currency">{symbols[convert(e.amount,e.currency,display,data.rates)===null?e.currency:display]}</small></span>
             <ChevronRight size={14} color="#777" />
           </button>
         ))}
@@ -516,7 +519,7 @@ export default function FinanceApp() {
       </div>
     );
   return (
-    <CategoryPriorityContext.Provider value={quickCategories(data)}><main className={'phone view-'+view+' '+(view==='overview'?'home-minimal':'')} onTouchStart={e=>{if(draft||settings||!(e.target instanceof Element)||e.target.closest('button,input,textarea,[role="dialog"],.picker-overlay,.wheel-overlay,.chart-navigation'))return;pageTouch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{const p=pageTouch.current;pageTouch.current=null;if(!p||draft||settings)return;const dx=e.changedTouches[0].clientX-p.x,dy=e.changedTouches[0].clientY-p.y;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const pages=['overview','stats','savings','more'];const index=pages.indexOf(view==='history'?'stats':view);const next=index+(dx<0?1:-1);if(next>=0&&next<pages.length)nav(pages[next])}}>
+    <CategoryPriorityContext.Provider value={quickCategories(data)}><main key={view} className={'phone view-'+view+' '+(view==='overview'?'home-minimal':'')} onTouchStart={e=>{if(draft||settings||!(e.target instanceof Element)||e.target.closest('button,input,textarea,[role="dialog"],.picker-overlay,.wheel-overlay,.chart-navigation'))return;pageTouch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{const p=pageTouch.current;pageTouch.current=null;if(!p||draft||settings)return;const dx=e.changedTouches[0].clientX-p.x,dy=e.changedTouches[0].clientY-p.y;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const pages=['overview','stats','savings','more'];const index=pages.indexOf(view==='history'?'stats':view);const next=index+(dx<0?1:-1);if(next>=0&&next<pages.length)nav(pages[next])}}>
       {error && (
         <div role="alert" className="error inline-message">
           {tr(error)}
@@ -563,7 +566,7 @@ export default function FinanceApp() {
       </div>
       {view === 'overview' && (
         <>
-          <BudgetHome onOpenWallet={()=>nav('savings')} tracked={trackedBudget} setTracked={id=>{setTrackedBudget(id);const budget=id==="main"?data.budget:data.categoryBudgets?.find(b=>b.id===id);if(budget)setDisplay(budget.currency)}} onBudgets={async categoryBudgets=>{await persist(recordNewBudgets(data,{...data,categoryBudgets}))}} data={data} day={currentDay} ready={ready} onBudget={async budget=>{await persist(recordNewBudgets(data,{...data,budget}));setMessage(tr("Бюджет сохранён"))}} onSave={saveEntries} onDraft={openDraft}>
+          <BudgetHome onOpenWallet={()=>nav('savings')} tracked={trackedBudget} setTracked={id=>{setTrackedBudget(id);const budget=id==="main"?data.budget:data.categoryBudgets?.find(b=>b.id===id);if(budget)setDisplay(budget.currency)}} onBudgets={async (categoryBudgets,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,categoryBudgets,entries:[...data.entries,...adjustments]}))}} data={data} day={currentDay} ready={ready} onBudget={async (budget,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,budget,entries:[...data.entries,...adjustments]}));setMessage(tr("Бюджет сохранён"))}} onSave={saveEntries} onDraft={openDraft}>
 
           <HomeTransactions entries={analysisEntries(data,trackedBudget)} categories={data.categories} render={entries=>list(entries,true)}/></BudgetHome>
         </>
@@ -696,7 +699,7 @@ export default function FinanceApp() {
           onDelete={removeEntry}
         />
       )}
-      {settings==='budgets'&&<Screen className="budget-screen" backIcon={<Wallet size={26}/>} title={tr("Бюджеты")} back={()=>setSettings('')}><div className="budget-settings-page"><button className="budget-add-with-label" onClick={()=>{setSettings('');nav('savings')}}>{tr('Открыть кошелёк')}</button>{data.budget&&<details className="general-budget-card"><summary>{tr("Общий бюджет")}</summary><BudgetEditor value={data.budget} data={data} available={visibleCurrencies(data)} categories={data.categories} ready={ready} onSave={async budget=>{await persist(recordNewBudgets(data,{...data,budget}))}}/></details>}<CategoryBudgets data={data} day={currentDay} ready={ready} onSave={async categoryBudgets=>{await persist(recordNewBudgets(data,{...data,categoryBudgets}))}}/></div></Screen>}
+      {settings==='budgets'&&<Screen className="budget-screen" backIcon={<Wallet size={26}/>} title={tr("Бюджеты")} back={()=>setSettings('')}><div className="budget-settings-page"><button className="budget-add-with-label" onClick={()=>{setSettings('');nav('savings')}}>{tr('Открыть кошелёк')}</button>{data.budget&&<details className="general-budget-card"><summary>{tr("Общий бюджет")}</summary><BudgetEditor value={data.budget} data={data} available={visibleCurrencies(data)} categories={data.categories} ready={ready} onSave={async (budget,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,budget,entries:[...data.entries,...adjustments]}))}}/></details>}<CategoryBudgets data={data} day={currentDay} ready={ready} onSave={async (categoryBudgets,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,categoryBudgets,entries:[...data.entries,...adjustments]}))}}/></div></Screen>}
       {settings === 'storage' && (
         <StorageScreen
           key={settingsKey}

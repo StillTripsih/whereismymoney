@@ -1,12 +1,13 @@
 import {currencyCodes} from './currency-catalog';
 import {convert,daysBetween,shiftDate,validDate,type Currency,type Entry} from './finance';
-export type Budget = {dailyLimit?:number;amount:number;currency:Currency;start:string;end:string;policy:'spread'|'reserve';quick:string[]};
+export type Budget = {timeless?:boolean;dailyLimit?:number;amount:number;currency:Currency;start:string;end:string;policy:'spread'|'reserve';quick:string[]};
 export function validBudget(b:any): b is Budget {
- return !!b && (b.dailyLimit===undefined||(Number.isFinite(b.dailyLimit)&&b.dailyLimit>0&&b.dailyLimit<=1e12&&Math.abs(b.dailyLimit*100-Math.round(b.dailyLimit*100))<.001)) && Number.isFinite(b.amount) && Math.abs(b.amount)<=1e12 && Math.abs(b.amount*100-Math.round(b.amount*100))<0.001 && (currencyCodes as readonly string[]).includes(b.currency) && validDate(b.start) && validDate(b.end) && b.start<=b.end && daysBetween(b.start,b.end)<=366 && ['spread','reserve'].includes(b.policy) && Array.isArray(b.quick) && b.quick.length<=6 && b.quick.every((id:any)=>typeof id==='string' && id.length<=80);
+ return !!b && (b.timeless===undefined||typeof b.timeless==='boolean') && (b.dailyLimit===undefined||(Number.isFinite(b.dailyLimit)&&b.dailyLimit>0&&b.dailyLimit<=1e12&&Math.abs(b.dailyLimit*100-Math.round(b.dailyLimit*100))<.001)) && Number.isFinite(b.amount) && Math.abs(b.amount)<=1e12 && Math.abs(b.amount*100-Math.round(b.amount*100))<0.001 && (currencyCodes as readonly string[]).includes(b.currency) && validDate(b.start) && validDate(b.end) && b.start<=b.end && (b.timeless===true||daysBetween(b.start,b.end)<=366) && ['spread','reserve'].includes(b.policy) && Array.isArray(b.quick) && b.quick.length<=6 && b.quick.every((id:any)=>typeof id==='string' && id.length<=80);
 }
 export function budgetStatus(b:Budget,entries:Entry[],day:string) {
+ if(b.timeless){let balance=b.amount,spent=0,missing=0;for(const e of entries){if(e.date>day||e.kind!=='expense'&&!e.budgetTopUp)continue;const v=convert(e.budgetDelta??e.amount,e.currency,b.currency,e.rates);if(v===null){missing++;continue}balance+=e.budgetTopUp?v:-v;if(e.kind==='expense'&&e.date===day)spent+=v}return {active:true,missing,days:0,spent,allowance:0,todayLeft:balance,totalLeft:balance,reserve:0,spendable:balance,future:0,futureDays:0}}
  const byDay=new Map<string,number>(),fundingByDay=new Map<string,number>();let missing=0;
- for(const e of entries){if((e.kind!=='expense'&&!e.budgetTopUp)||e.date<b.start||e.date>b.end||e.date>day)continue;const n=convert(e.amount,e.currency,b.currency,e.rates);if(n===null){missing++;continue;}const target=e.budgetTopUp?fundingByDay:byDay;target.set(e.date,(target.get(e.date)||0)+Math.round(n*100));}
+ for(const e of entries){if((e.kind!=='expense'&&!e.budgetTopUp)||e.date<b.start||e.date>b.end||e.date>day)continue;const n=convert(e.budgetDelta??e.amount,e.currency,b.currency,e.rates);if(n===null){missing++;continue;}const target=e.budgetTopUp?fundingByDay:byDay;target.set(e.date,(target.get(e.date)||0)+Math.round(n*100));}
  let pool=Math.round(b.amount*100),reserve=0;
  const active=day>=b.start&&day<=b.end;
  const until=day>b.end?shiftDate(b.end,1):day;

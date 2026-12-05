@@ -1,3 +1,4 @@
+import {MoneyField} from './money-field';
 import {tr, localeCode, categoryLabel} from '@/lib/i18n';
 import { Plus, Trash2 } from 'lucide-react';
 import { Picker, categoryOptions } from './ui';
@@ -33,7 +34,7 @@ export function ReceiptEditor({
   return (
     <div className="receipt-editor">
       <label className="field">
-        {tr("Итог чека")}<input
+        {tr("Итог чека")}<MoneyField
           inputMode="decimal"
           type="number"
           step="0.01"
@@ -82,7 +83,7 @@ export function ReceiptEditor({
                 edit(item.id, { category, review: false })
               }
             />
-            <input
+            <MoneyField
               aria-label={tr("Сумма ") + item.name}
               className="item-amount"
               inputMode="decimal"
