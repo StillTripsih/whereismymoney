@@ -125,3 +125,11 @@ Release verification: d318b8972a9d8c9805bd446627d933c9c63fd9c5; Actions 46148047
 
 
 2026-12-05 — WIMM motion/budget revision. See docs/WIMM_V1_CHANGELOG.md. 110 tests, TypeScript, clean production build and SSR screen checks passed. Real Safari/PWA checks unavailable; publication verification tracked separately.
+
+
+## 2026-12-06 — quiet motion, cursor and touch corrections
+Applied 280ms/6px entrance easing with 45ms stagger, 0.97 press response; equal category gaps account for the calculator inset. Removed C/± from shared keypads. SPEND line shortened to outer metric icons, spent background reduced to 3%.
+Replaced native smooth return with cancellable guarded rAF tween; touch events are authoritative for touch, pointercancel no longer releases a finger gesture, blur/cancel never force a reset. Each animation frame checks contact.
+Amount entry stores raw selection offsets separately from formatted text; repeated moves and keypad focus loss tested in a mocked DOM. Budget residual controls render whole numbers; confirmed FX rebasing in both budget editors uses integer amounts, without rounding historical entries or FX rates.
+Budget value/currency centered together; add/subtract/reconcile are compact text buttons. Chart footer only keeps centered color legend/date axis; date font scales between 10 and 14px. Wallet total approximately doubled when room allows, with adjacent currency/chooser/icon-only creation on one panel; budget rows share a second panel.
+Verified: 112 tests, TypeScript, SSR component checks, cursor DOM scenario. Physical Safari/PWA, real touch and visual rendering remain unverified. Financial ledger/schema unchanged in this release; prior source saved separately.
