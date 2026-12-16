@@ -1,0 +1,33 @@
+.analysis-page > .analysis-fixed:has(.radial-expenses) {
+  height: auto;
+}
+.phone.view-stats .analysis-fixed > .analysis-chart-block:has(.radial-expenses) {
+  flex: 0 0 auto !important;
+}
+.radial-expenses {
+  width: min(100%, 340px, 47dvh);
+  min-width: min(100%, 165px);
+  margin: auto;
+  color: var(--user-ink, #fff);
+}
+.radial-plot { position: relative; }
+.radial-plot svg { display: block; width: 100%; overflow: visible; }
+.radial-segment, .radial-day { cursor: pointer; }
+.radial-segment text { fill: white; font-size: 14px; font-weight: 650; pointer-events: none; paint-order: stroke; stroke: #54141c; stroke-width: 6px; stroke-linejoin: round; }
+.radial-segment:focus-visible circle { filter: brightness(1.4); }
+.radial-day line { stroke: #f97885; stroke-width: 3; stroke-linecap: round; }
+.radial-day[aria-pressed=true] line, .radial-day:focus-visible line { stroke: white; stroke-width: 4; }
+.radial-center { position: absolute; inset: 27%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; pointer-events: none; }
+.radial-center strong { color: #ff5864; font-size: clamp(15px, 4vw, 25px); max-width: 100%; overflow-wrap: anywhere; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.radial-center small, .radial-center span { font-size: clamp(9px, 2.6vw, 12px); line-height: 1.2; }
+.radial-date { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 12px; }
+.radial-date input { width: auto; min-width: 124px; min-height: 32px; background: #181418; color: inherit; border: 1px solid #ffffff28; border-radius: 8px; padding-inline: 8px; color-scheme: dark; }
+.radial-day-summary { margin: 0 0 12px; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 12px; }
+.radial-day-summary b { color: var(--user-ink, #fff); }
+.analysis-page .analysis-category-totals:has(.radial-swatch) { background: linear-gradient(135deg,#ff566610,#ffffff08); border: 1px solid #ffffff18; border-radius: 18px; padding-inline: 10px; }
+.radial-swatch { display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .radial-segment, .radial-segment circle, .radial-day line { transition: opacity 240ms ease, stroke-dasharray 360ms cubic-bezier(.2,0,0,1), stroke-dashoffset 360ms cubic-bezier(.2,0,0,1), x2 360ms cubic-bezier(.2,0,0,1), y2 360ms cubic-bezier(.2,0,0,1); }
+  .radial-segment, .radial-day { animation: radial-in 360ms cubic-bezier(.2,0,0,1); }
+  @keyframes radial-in { from { opacity: 0; } }
+}
