@@ -1,0 +1,48 @@
+/* Let the keypad use the remaining height before the scrollable history. */
+.phone.home-minimal .home-lower .quick-expense {
+  height: auto;
+  padding-bottom: 0 !important;
+}
+
+.phone.home-minimal .quick-expense > .amount-keypad {
+  flex: 1 0 auto !important;
+}
+
+.phone.home-minimal .quick-expense .amount-keypad .home-keypad {
+  grid-template-rows: repeat(4, minmax(44px, 1fr)) !important;
+}
+
+@media (max-height: 740px) {
+  .phone.home-minimal {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+
+  .phone.home-minimal .home-top .daily-progress {
+    margin-block: 4px !important;
+  }
+
+  .phone.home-minimal .home-top .daily-metrics {
+    margin-top: 4px !important;
+  }
+
+  .phone.home-minimal .home-top .quick-categories {
+    margin-block: 6px 0 !important;
+  }
+
+  .phone.home-minimal .home-lower .quick-expense {
+    padding-top: 4px !important;
+  }
+
+  .phone.home-minimal .quick-expense .expense-control-row {
+    margin-block: 0 4px !important;
+  }
+
+  .phone.home-minimal .quick-expense > .error {
+    margin-block: 0 4px;
+  }
+
+  .phone.home-minimal .quick-expense .amount-keypad .home-keypad {
+    row-gap: 2px !important;
+  }
+}
