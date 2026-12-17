@@ -1,0 +1,21 @@
+.analysis-fixed .daily-expense-chart.chart-fitted.day-chart {
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1px solid #ffffff14;
+  background: radial-gradient(ellipse at 50% 99%, #ff3c4c14, transparent 70%), #141317;
+  padding: 10px 12px 4px !important;
+  color: var(--user-ink, #fff);
+}
+.day-chart-scale, .day-chart-dates { display: flex; flex: 0 0 auto; justify-content: space-between; color: var(--user-muted,#aaa); font-size: 11px; font-variant-numeric: tabular-nums; }
+.day-chart-scale { margin-bottom: 4px; }
+.day-chart-dates { margin: 4px 0 2px; }
+.day-grid { stroke: #ffffff16; vector-effect: non-scaling-stroke; }
+.day-hit { fill: transparent; }
+.day-column[aria-pressed=true] .day-hit,.day-column:focus-visible .day-hit { fill: #ff63772a; stroke: #ff6377; vector-effect: non-scaling-stroke; }
+.day-empty { stroke: #9a5965; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.radial-day-summary { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .day-bar { transition: y 360ms cubic-bezier(.2,0,0,1), height 360ms cubic-bezier(.2,0,0,1); animation: day-in 320ms cubic-bezier(.2,0,0,1) both; }
+  .day-hit { transition: fill 200ms ease; }
+  @keyframes day-in { from { opacity: .15; } }
+}
