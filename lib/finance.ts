@@ -1,3 +1,4 @@
+import {categoryIcons} from './category-icons';
 import {validateLanguagePack,type LanguagePack} from './language-packs';
 import {spokenCurrency} from './spoken-currency';
 import {currencyCodes,type Currency} from './currency-catalog';
@@ -484,7 +485,7 @@ export function validateState(s: any): State {
       c.name.length > 80 ||
       !Number.isInteger(c.icon) ||
       c.icon < 0 ||
-      c.icon > 17 ||
+      c.icon >= categoryIcons.length ||
       typeof c.archived !== 'boolean'
     )
       throw Error(tr("Ошибка в категориях резервной копии"));

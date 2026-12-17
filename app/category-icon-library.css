@@ -1,0 +1,8 @@
+.category-editor-overlay > section .category-tiles.icon-library {
+  max-height: min(280px, 42dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+.category-editor-overlay > section .category-tiles.icon-library::-webkit-scrollbar { display: none; }

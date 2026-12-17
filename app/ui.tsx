@@ -5,26 +5,7 @@ import {tr, localeCode, categoryLabel} from '@/lib/i18n';
 'use client';
 import {useState,useEffect,createContext,useContext} from 'react';
 import {Check,ArrowLeft,ArrowLeftRight,Landmark} from 'lucide-react';
-import {
-  ShoppingBasket,
-  Utensils,
-  House,
-  Lightbulb,
-  Bike,
-  Fuel,
-  Stamp,
-  HeartPulse,
-  Scissors,
-  Gift,
-  Wifi,
-  Dumbbell,
-  Shirt,
-  Heart,
-  Plane,
-  Ellipsis,
-  Beer,
-  SprayCan,
-} from 'lucide-react';
+import {categoryIcons} from '@/lib/category-icons';
 import {
   Select,
   SelectContent,
@@ -34,26 +15,6 @@ import {
 } from '@/components/ui/select';
 import type { Category } from '@/lib/finance';
 import type { ReactNode } from 'react';
-const icons = [
-  ShoppingBasket,
-  Utensils,
-  House,
-  Lightbulb,
-  Bike,
-  Fuel,
-  Stamp,
-  HeartPulse,
-  Scissors,
-  Gift,
-  Wifi,
-  Dumbbell,
-  Shirt,
-  Heart,
-  Plane,
-  Ellipsis,
-  Beer,
-  SprayCan,
-];
 export const CategoryPriorityContext=createContext<string[]>(['cat-0','cat-1','cat-fun']);
 export function Picker({value,onChange,options,label,autoOpen=false,onDismiss,trigger}:{value:string;onChange:(s:string)=>void;options:(string|ReactNode)[][];label:string;autoOpen?:boolean;onDismiss?:()=>void;trigger?:ReactNode}){
  const priorities=useContext(CategoryPriorityContext);
@@ -79,7 +40,7 @@ export function categoryOptions(categories: Category[]): [string, ReactNode][] {
   ]);
 }
 export function CatIcon({ category,color }: { category?: Category;color?:string }) {
-  const Icon = icons[category?.icon ?? 15] || Ellipsis;
+  const Icon = (categoryIcons[category?.icon ?? 15] ?? categoryIcons[15]).Icon;
   return (
     <span className={"entry-icon"+(color?" analysis-entry-icon":"")} style={color?{'--category-color':color} as React.CSSProperties:undefined}>
       <Icon size={18} />

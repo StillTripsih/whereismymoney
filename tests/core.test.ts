@@ -641,3 +641,10 @@ test('Funding validation rejects missing/expired budgets and non-positive amount
 test('Budget deposits do not inflate legacy saved funds',()=>{const data=initialState(),day=today();data.savingsCheckpoint='2000-01-01T00:00:00Z';data.savings.THB=50;data.budget={amount:100,currency:'THB',start:day,end:day,policy:'spread',quick:[]};data.entries=[budgetTopUpEntry(data,'main',200)];assert.equal(savingsBalance(data,'THB'),50)});
 
 test('Persisted budget top-ups survive reload and repeated confirmation counts once',async()=>{const storage=await import('../lib/storage');const current=await storage.loadState(),day=today();const seeded=await storage.saveState({...current,entries:[],budget:{amount:1000,currency:'THB',start:day,end:shiftDate(day,6),policy:'spread',quick:[]}},current.revision);const entry=budgetTopUpEntry(seeded,'main',200,new Date().toISOString(),'idempotent-budget-funding');await storage.appendEntries([entry]);await storage.appendEntries([entry]);const loaded=await storage.loadState();assert.equal(loaded.entries.filter(e=>e.id===entry.id).length,1);assert.equal(currentBudgetBalance(loaded,loaded.budget!,'main',day),1200);assert.match(exportText(loaded),/ПОПОЛНЕНИЕ БЮДЖЕТА/)});
+
+test('extended category icons roundtrip with legacy icon identifiers', () => {
+  const state = initialState();
+  state.categories.push({id:'electronics',name:'Техника',icon:18,archived:false});
+  assert.deepEqual(validateState(JSON.parse(JSON.stringify(state))).categories,state.categories);
+  assert.throws(()=>validateState({...state,categories:[{...state.categories[0],icon:500}]}));
+});
