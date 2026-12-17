@@ -7,5 +7,5 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)) } },
   css: { postcss: { plugins: [tailwindcss()] } },
   plugins: [react()],
-  build: { outDir: 'build', emptyOutDir: false },
+  build: { outDir: 'build', emptyOutDir: false, rollupOptions: { input: ['index.html', 'ring-preview.html'] } },
 });
