@@ -133,3 +133,9 @@ Replaced native smooth return with cancellable guarded rAF tween; touch events a
 Amount entry stores raw selection offsets separately from formatted text; repeated moves and keypad focus loss tested in a mocked DOM. Budget residual controls render whole numbers; confirmed FX rebasing in both budget editors uses integer amounts, without rounding historical entries or FX rates.
 Budget value/currency centered together; add/subtract/reconcile are compact text buttons. Chart footer only keeps centered color legend/date axis; date font scales between 10 and 14px. Wallet total approximately doubled when room allows, with adjacent currency/chooser/icon-only creation on one panel; budget rows share a second panel.
 Verified: 112 tests, TypeScript, SSR component checks, cursor DOM scenario. Physical Safari/PWA, real touch and visual rendering remain unverified. Financial ledger/schema unchanged in this release; prior source saved separately.
+
+## WIMM input review
+Base 907f57d. Use a native modal dialog, unformatted edit offsets and direct keypad binding.
+The existing budget editor rounds integer fields. No ledger, manifest, worker, import or export format change.
+Use scripts/review-webkit.mjs with two independently built folders and an existing Playwright installation.
+Synthetic data only. Offline tests interrupt loopback HTTP. Physical iPhone standalone testing remains open.

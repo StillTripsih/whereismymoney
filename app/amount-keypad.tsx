@@ -1,6 +1,14 @@
-import {tr} from '@/lib/i18n';import type {Currency} from '@/lib/finance';
-export function AmountKeypad({currency,onKey,signed=false,decimal=currency!=='THB'}:{currency:Currency;onKey:(key:string)=>void;signed?:boolean;decimal?:boolean}){
- function send(button:HTMLButtonElement,key:string){const keypad=button.closest('.amount-keypad'),scope=button.closest('.budget-amount-pad,.quick-expense')||keypad?.parentElement;const input=scope?.querySelector('[data-money-edit]');if(!input||input.dispatchEvent(new CustomEvent('wimm-amount-key',{detail:key,cancelable:true})))onKey(key)}
- const button=(key:string,disabled=false)=><button type="button" data-direct-action="true" key={key} disabled={disabled} className={['÷','×','−','+','='].includes(key)?'operator':''} aria-label={key==='⌫'?tr('Удалить цифру'):key==='C'?tr('Очистить сумму'):key==='±'?tr('Изменить знак суммы'):key==='.'?tr('Десятичный разделитель'):key} onPointerDown={e=>e.preventDefault()} onClick={e=>send(e.currentTarget,key)}>{key}</button>;
- return <div className="amount-keypad"><div className="home-keypad">{['7','8','9','÷','4','5','6','×','1','2','3','−','0','⌫','=','+'].map(k=>button(k))}</div><div className="pad-extra">{button('.',!decimal)}</div></div>
+import {tr} from '@/lib/i18n';
+import type {Currency} from '@/lib/finance';
+export function AmountKeypad({currency,onKey,decimal=currency!=='THB',disabled=false}:{
+  currency:Currency;onKey:(key:string)=>void;signed?:boolean;decimal?:boolean;disabled?:boolean
+}){
+  const keys=['7','8','9','÷','4','5','6','×','1','2','3','−','0','⌫','=','+'];
+  if(decimal) keys.push('.');
+  return <div className="wimm-pad">
+    {keys.map(key=><button type="button" data-direct-action="true" data-key={key}
+      key={key} disabled={disabled}
+      aria-label={key==='⌫'?tr('Удалить цифру'):key==='.'?tr('Десятичный разделитель'):key}
+      onMouseDown={e=>e.preventDefault()} onClick={()=>onKey(key)}>{key}</button>)}
+  </div>
 }

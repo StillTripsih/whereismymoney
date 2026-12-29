@@ -1,9 +1,38 @@
-import {useEffect,useLayoutEffect,useRef} from 'react';import {groupMoney,ungroup,editMoney} from '@/lib/money-edit';import type {Currency} from '@/lib/finance';import {tr} from '@/lib/i18n';
-export function AmountDisplay({text,currency,onChange}:{text:string;currency:string;onChange?:(value:string)=>void}){
- const input=useRef<HTMLInputElement>(null),selection=useRef({start:ungroup(text).length,end:ungroup(text).length}),pending=useRef(false);const formatted=groupMoney(text),size=Math.min(50,Math.max(19,250/Math.max(1,formatted.length)*1.7));
- const capture=()=>{const el=input.current;if(!el||document.activeElement!==el||pending.current)return;selection.current={start:ungroup(el.value.slice(0,el.selectionStart??0)).length,end:ungroup(el.value.slice(0,el.selectionEnd??0)).length}};
- const restore=()=>{const el=input.current;if(!el)return;const position=(count:number)=>{let i=0,n=0;while(i<el.value.length&&n<count){if(!/\s/.test(el.value[i]))n++;i++}return i};el.setSelectionRange(position(selection.current.start),position(selection.current.end));pending.current=false};
- useLayoutEffect(()=>{if(pending.current)restore()},[text]);
- useEffect(()=>{const el=input.current;if(!el||!onChange)return;const handler=(event:Event)=>{event.preventDefault();capture();try{const next=editMoney(ungroup(text),(event as CustomEvent<string>).detail,selection.current.start,selection.current.end,currency as Currency);selection.current={start:next.caret,end:next.caret};pending.current=true;el.setCustomValidity('');el.focus({preventScroll:true});onChange(next.value);if(next.value===ungroup(text)){el.value=groupMoney(next.value);restore()}}catch{pending.current=false;el.setCustomValidity(tr('Проверьте сумму'));el.reportValidity()}};el.addEventListener('wimm-amount-key',handler);document.addEventListener('selectionchange',capture);return()=>{el.removeEventListener('wimm-amount-key',handler);document.removeEventListener('selectionchange',capture)}},[text,currency,onChange]);
- return <output className="expense-display entry-amount-line" aria-label={tr('Сумма')}>{onChange?<input ref={input} data-money-edit type="text" inputMode="none" aria-label={tr('Редактировать сумму')} value={formatted} style={{fontSize:size}} onSelect={capture} onKeyUp={capture} onPointerUp={()=>requestAnimationFrame(capture)} onChange={e=>{const raw=ungroup(e.target.value).replace(/[^\d.,+*/()−-]/g,'');selection.current={start:ungroup(e.target.value.slice(0,e.target.selectionStart??0)).length,end:ungroup(e.target.value.slice(0,e.target.selectionEnd??0)).length};pending.current=true;onChange(raw)}}/>:<span className="amount-fitted" style={{fontSize:size}}>{formatted}</span>}<small>{currency}</small></output>
+import {useLayoutEffect,useRef} from 'react';
+import {groupMoney} from '@/lib/money-edit';
+import {moneyController} from '@/lib/amount-input';
+import type {Currency} from '@/lib/finance';
+import {tr} from '@/lib/i18n';
+
+export function useMoneyField(value:string, currency:Currency, change:(s:string)=>void,
+  error:(s:string)=>void, decimal=currency!=='THB', fractional=false) {
+  const ref=useRef<HTMLInputElement>(null);
+  const state=useRef<ReturnType<typeof moneyController>|null>(null);
+  const controller=state.current??(state.current=moneyController());
+  useLayoutEffect(()=>controller.sync(value),[value,controller]);
+  const commit=(s:string)=>{error('');change(s)};
+  const onKey=(key:string)=>{
+    const el=ref.current;
+    if(!el||el.disabled)return;
+    try {controller.press(el,key,currency,decimal,fractional,commit)}
+    catch(e){error(tr((e as Error).message))}
+  };
+  function input(el:HTMLInputElement){
+    try {controller.native(el,decimal,commit)}
+    catch(e){el.value=value;controller.sync(value);error(tr((e as Error).message))}
+  }
+  return {ref,onKey,input,capture:controller.capture};
+}
+
+export function AmountDisplay({text,currency,field,disabled=false}:{
+  text:string;currency:Currency;field:ReturnType<typeof useMoneyField>;disabled?:boolean
+}){
+  return <div className="wimm-value">
+    <input type="text" ref={field.ref} data-money-edit="" dir="ltr" disabled={disabled}
+      inputMode="none" autoComplete="off" spellCheck={false} placeholder="0"
+      aria-label={tr('Редактировать сумму')} aria-description={groupMoney(text)+' '+currency}
+      value={text} onChange={e=>field.input(e.currentTarget)}
+      onSelect={e=>field.capture(e.currentTarget)} onBlur={e=>field.capture(e.currentTarget)}/>
+    <small>{currency}</small>
+  </div>
 }

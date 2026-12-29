@@ -5,7 +5,6 @@ import {BudgetTopUp} from './budget-top-up';
 import {ReceiptPhotoButton} from './receipt-photo-button';
 import {createHomeScrollReturn} from '@/lib/home-scroll-return';
 import {AmountKeypad} from './amount-keypad';
-import {amountKey} from '@/lib/amount-keypad';
 import {currentBudgetBalance,budgetFundingForBalance} from '@/lib/budget-balance';
 import {BudgetFunding} from './budget-funding';
 import type {ReactNode} from 'react';
@@ -15,7 +14,7 @@ import {BudgetAmount} from './budget-amount';
 import {visibleCurrencies} from '@/lib/currency-settings';
 import {BudgetDailyPreview} from './budget-daily-preview';
 import {tr, localeCode, categoryLabel} from '@/lib/i18n';
-import {AmountDisplay} from './amount-display';
+import {AmountDisplay,useMoneyField} from './amount-display';
 import {currencyInput} from '@/lib/currency-input';
 import {quickCategories} from '@/lib/category-priority';
 import {BudgetPeriod} from './budget-period';
@@ -47,7 +46,7 @@ export function BudgetHome({data,day,ready,onBudget,onBudgets,onSave,onDraft,tra
   const up=(event:PointerEvent)=>{if(event.pointerType==='touch'||!pointers.has(event.pointerId))return;pointers.delete(event.pointerId);if(!pointers.size&&!fingers)controller.release()};
   const touchStart=(event:TouchEvent)=>{if(!(event.target instanceof Node)||!element.contains(event.target))return;fingers=event.touches.length;hold()};
   const touchEnd=(event:TouchEvent)=>{if(!fingers)return;fingers=event.touches.length;if(!fingers&&!pointers.size)controller.release()};
-  const touchCancel=()=>{hold()};
+  const touchCancel=(event:TouchEvent)=>{fingers=event.touches.length;hold();if(!fingers&&!pointers.size)controller.release()};
   const visibility=()=>{if(document.hidden)hold();else if(!fingers&&!pointers.size)controller.release()};
   const blur=()=>hold();
   element.addEventListener('scroll',activity,{passive:true});element.addEventListener('wheel',activity,{passive:true});element.addEventListener('click',activity);element.addEventListener('keydown',activity);element.addEventListener('pointerdown',down,{passive:true});document.addEventListener('touchstart',touchStart,{passive:true,capture:true});document.addEventListener('pointerup',up,{passive:true});document.addEventListener('pointercancel',up,{passive:true});document.addEventListener('touchend',touchEnd,{passive:true,capture:true});document.addEventListener('touchcancel',touchCancel,{passive:true,capture:true});document.addEventListener('visibilitychange',visibility);window.addEventListener('blur',blur);
@@ -59,6 +58,7 @@ export function BudgetHome({data,day,ready,onBudget,onBudgets,onSave,onDraft,tra
  const [moreCategories,setMoreCategories]=useState(false);
  const lock=useRef(false);
  const currency=b?.currency||data.display;
+ const field=useMoneyField(expr,currency,setExpr,setError);
  const convertedAmount=b?convert(b.amount,b.currency,currency,data.rates):null;
  const shownBudget=b&&convertedAmount!==null?{...b,amount:Math.round(convertedAmount*100)/100,currency,...(b.dailyLimit===undefined?{}:{dailyLimit:Math.round((convert(b.dailyLimit,b.currency,currency,data.rates)??b.dailyLimit)*100)/100})}:b;
  const status=b?budgetStatus(shownBudget!,trackedEntries,day):null;
@@ -74,8 +74,8 @@ export function BudgetHome({data,day,ready,onBudget,onBudgets,onSave,onDraft,tra
 </div><div className="home-lower" ref={lower}>
  <section className="quick-expense" aria-label={tr("Быстрый расход")}>
    {error&&<p className="error" role="alert">{tr(error)}</p>}
-   <div className="expense-control-row"><div className="entry-methods"><ReceiptPhotoButton onSelect={file=>onDraft({category:selected,method:'photo',file,budgetId:tracked})}/><button aria-label={tr("Голос")} onClick={()=>onDraft({category:selected,method:'voice',budgetId:tracked})}><Mic/></button></div><AmountDisplay text={expr||'0'} currency={currency} onChange={setExpr}/><button className="primary save-circle" aria-label={tr("Сохранить расход")} disabled={!ready||busy||!amount||amount<=0} onClick={save}><Check/></button></div>
-   <AmountKeypad signed currency={currency} onKey={key=>{setError('');try{setExpr(amountKey(expr,key,currency))}catch(e:any){setError(tr(e.message))}}}/>
+   <div className="money-line with-methods"><div className="entry-methods"><ReceiptPhotoButton onSelect={file=>onDraft({category:selected,method:'photo',file,budgetId:tracked})}/><button aria-label={tr("Голос")} onClick={()=>onDraft({category:selected,method:'voice',budgetId:tracked})}><Mic/></button></div><AmountDisplay text={expr} currency={currency} field={field} disabled={busy}/><button data-direct-action="true" className="primary save-circle" aria-label={tr("Сохранить расход")} disabled={!ready||busy||!amount||amount<=0} onClick={save}><Check/></button></div>
+   <AmountKeypad currency={currency} onKey={field.onKey} disabled={busy}/>
 </section>
 
  {children}</div></div>;

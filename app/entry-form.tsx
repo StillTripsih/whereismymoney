@@ -1,8 +1,7 @@
 import {ReceiptPhotoButton} from './receipt-photo-button';
 import {BudgetAmount} from './budget-amount';
 import {AmountKeypad} from './amount-keypad';
-import {AmountDisplay} from './amount-display';
-import {amountKey} from '@/lib/amount-keypad';
+import {AmountDisplay,useMoneyField} from './amount-display';
 import {visibleCurrencies} from '@/lib/currency-settings';
 import {tr, localeCode, categoryLabel} from '@/lib/i18n';
 import {WheelDate} from './wheel-date';
@@ -100,6 +99,7 @@ export function EntryForm({
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [fillRates, setFillRates] = useState(false);
+  const field=useMoneyField(expr,currency,setExpr,setError);
   const [files, setFiles] = useState<File[]>([]),
     [photo, setPhoto] = useState(''),
     [progress, setProgress] = useState(''),
@@ -392,13 +392,13 @@ export function EntryForm({
               options={visibleCurrencies(data).map((c) => [c, c + ' ' + symbols[c]])}
             />
           </div>
-          <div className="expense-control-row editor-expense-row"><ReceiptPhotoButton onSelect={choosePhoto}/><button aria-label={tr("Голос")} onClick={()=>switchMode('voice')}><Mic/></button><AmountDisplay text={expr||'0'} currency={currency} onChange={setExpr}/><button className="primary save-circle" aria-label={tr("Сохранить операцию")} disabled={busy||result===null||result<=0} onClick={save}><Check/></button></div>
+          <div className="money-line with-methods"><div className="entry-methods"><ReceiptPhotoButton onSelect={choosePhoto}/><button aria-label={tr("Голос")} onClick={()=>switchMode('voice')}><Mic/></button></div><AmountDisplay text={expr} currency={currency} field={field} disabled={busy}/><button data-direct-action="true" className="primary save-circle" aria-label={tr("Сохранить операцию")} disabled={busy||result===null||result<=0} onClick={save}><Check/></button></div>
           <div className="calc-result">
             {result !== null
               ? '= ' + money(result, currency)
               : tr("Например: 850 − 200")}
           </div>
-          <AmountKeypad currency={currency} onKey={key=>{try{setExpr(amountKey(expr,key,currency))}catch(e:any){setError(tr(e.message))}}}/>
+          <AmountKeypad currency={currency} onKey={field.onKey} disabled={busy}/>
           <button className="text-button editor-upload" aria-label={tr("Загрузить фото чека")} onClick={()=>upload.current?.click()}><Upload size={20}/></button>
           <label className="field">
             {tr("Дата")}<WheelDate value={date} onChange={setDate} label={tr("Дата операции")}/>

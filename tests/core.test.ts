@@ -1,3 +1,5 @@
+import './legacy-ledger.test.js';
+import './amount-input.test.js';
 import './motion-budget.test';
 import {transactionDisplay} from '../lib/transaction-edit';
 import {entriesForBudget} from '../lib/finance';

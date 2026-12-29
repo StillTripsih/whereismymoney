@@ -6,4 +6,5 @@ import './refinement.css';
 import './current-layout.css';
 import './motion-budget.css';
 import './home-keypad-fit.css';
+import './money-input.css';
 createRoot(document.getElementById('root')!).render(<><FinanceApp /><IconHints/></>);
