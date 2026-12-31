@@ -1,11 +1,12 @@
-// Requires an existing Playwright + WebKit installation. No production URL accepted.
+// Requires Playwright + WebKit (or ENGINE=chromium). No production URL accepted.
+// Default widths 390 and 430. Use WIDTH=320 or WIDTH=844 for compact/landscape checks.
 // Build old and new into separate clean directories with VITE_BASE_PATH=/whereismymoney/.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 import { once } from 'node:events';
 import assert from 'node:assert/strict';
-import { webkit } from 'playwright';
+import {webkit,chromium} from 'playwright';
 const [oldDir,newDir]=process.argv.slice(2).map(s=>resolve(s));
 assert(oldDir&&newDir&&oldDir!==newDir);
 let root=oldDir,offlineMode=false,last;
@@ -22,7 +23,7 @@ const server=createServer(async(req,res)=>{
     res.end(body);
   }catch{res.writeHead(404);res.end()}
 });
-const browser=await webkit.launch();
+const browser=await (process.env.ENGINE==='chromium'?chromium:webkit).launch();
 server.listen(0,'127.0.0.1');
 await once(server,'listening');
 const url='http://127.0.0.1:'+server.address().port+prefix;
@@ -67,7 +68,7 @@ async function checkKeys(scope,decimal){
  if(decimal){await input.fill('1 234,55');assert.equal(await input.inputValue(),'1234.55')}
 }
 try{
- for(const [width,height,dpr] of [[320,568,2],[390,844,3],[430,932,3],[844,390,3]]){
+ for(const [width,height,dpr] of [[320,568,2],[390,844,3],[430,932,3],[844,390,3]].filter(x=>process.env.WIDTH?x[0]===Number(process.env.WIDTH):[390,430].includes(x[0]))){
    root=oldDir;
    const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,
      deviceScaleFactor:dpr,locale:'ru-RU',timezoneId:'Asia/Bangkok',reducedMotion:width===320?'reduce':'no-preference'});
@@ -94,20 +95,31 @@ try{
    await page.locator('.budget-number').waitFor();
    assert.deepEqual(await read(page),seed);
    const cache=()=>page.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('wimm-')));
+   const old=page.locator('.quick-expense');
+   await tapKey(old,'1');assert.equal(await old.locator('input[data-money-edit]').inputValue(),'1');await tapKey(old,'⌫');
    const before=await cache();assert.equal(before.length,1);
    const nav=name=>page.locator('nav.bottom-nav').getByRole('button',{name,exact:true}).tap();
    await nav('Ещё');
    root=newDir;
    await page.locator('.update-section button').tap();
    await page.waitForURL(/app_update=/);
-   await page.locator('.quick-expense .wimm-pad').waitFor();
+   await page.locator('.quick-expense .wimm-pad').waitFor();assert.equal(await page.locator('.analysis-page,.studio,.analysis-periods').count(),0);
    assert.deepEqual((await read(page,'backup:before-update')).state,seed);
    assert.notDeepEqual(await cache(),before);
    for(const offline of [true,false]){
      offlineMode=offline;await page.reload();console.log(width,'server offline',offline);
-     await page.locator('.quick-expense .wimm-pad').waitFor();
+     await page.locator('.quick-expense .wimm-pad').waitFor();assert.equal(await page.locator('.analysis-page,.studio,.analysis-periods').count(),0);
      assert.deepEqual(await read(page),seed);
    }
+   const tabs=page.locator('nav.bottom-nav button');
+   await tabs.nth(1).tap();await page.locator('.analysis-page .studio').waitFor();
+   assert.equal(await page.locator('.quick-expense,.budget-home').count(),0);
+   assert.equal(await page.locator('.studio [data-cell]').count(),7);
+   await page.locator('.analysis-periods button').nth(2).tap();
+   assert.equal(await page.locator('.analysis-dates small').first().textContent(),'30 дн.');
+   await nav('Главная');await page.locator('.quick-expense .wimm-pad').waitFor();
+   assert.deepEqual(await read(page),seed);
+   console.log('separate pages OK');
    await nav('Ещё');await page.locator('.setting-data').tap();
    const download=page.waitForEvent('download');
    await page.getByLabel('Экспорт JSON',{exact:true}).tap();
@@ -119,7 +131,7 @@ try{
    const trigger=page.locator('.balance-centered .budget-amount-display').first();
    await trigger.tap();
    const modal=page.locator('dialog.money-dialog');
-   await modal.screenshot({path:'work/modal-'+width+'.png',scale:'css'});await checkKeys(modal,false);console.log('modal ok');
+   await modal.screenshot({path:'work/'+(process.env.ENGINE||'webkit')+'-modal-'+width+'.png',scale:'css'});await checkKeys(modal,false);console.log('modal ok');
    await modal.locator('header button').tap();
    assert.deepEqual(await read(page),seed);
    await trigger.tap();await modal.locator('input').fill('310');
@@ -128,17 +140,38 @@ try{
    await page.locator('.budget-screen .back-button').tap();
    assert.deepEqual(await read(page),seed);
    await nav('Главная');
+   const caption=page.locator('.home-budget-name');
+   const choose=async name=>{await page.locator('.home-budget-chooser button').tap();await page.locator('.budget-select-options button').filter({hasText:name}).tap()};
+   const feed=page.locator('.home-transactions');
+   await caption.waitFor();
+   const rows=await feed.locator('button').allTextContents();
+   assert.equal(rows.length,3);
+   assert(rows.some(r=>r.includes('Travel')&&r.includes('USD')));
+   assert(rows.some(r=>r.includes('Travel')&&r.includes('UAH')));
+   assert(rows.some(r=>r.includes('Основной бюджет')&&r.includes('THB')));
    await page.locator('.home-top .budget-picker-trigger').first().tap();
    await page.locator('.budget-select-options button').filter({hasText:'Travel'}).tap();
    const quick=page.locator('.quick-expense');
-   await page.locator('.home-budget-name').filter({hasText:'Travel'}).waitFor();await page.screenshot({path:'work/quick-'+width+'.png',scale:'css'});await checkKeys(quick,true);console.log('quick ok');
+   await page.locator('.home-budget-name').filter({hasText:'Travel'}).waitFor();await page.screenshot({path:'work/'+(process.env.ENGINE||'webkit')+'-quick-'+width+'.png',scale:'css'});await quick.locator('input[data-money-edit]').tap();await page.locator('.wimm-pad').waitFor();await checkKeys(quick,true);console.log('quick ok');
+   await choose('Основной бюджет');
+   assert.equal(await caption.textContent(),'Travel');
    await quick.locator('input[data-money-edit]').fill('7,25');
    await quick.locator('.save-circle').tap();
    await page.waitForFunction(()=>document.querySelector('.quick-expense [data-money-edit]')?.value==='');
-   const changed=await read(page);
+   await page.waitForFunction(()=>document.querySelector('.home-budget-name')?.textContent==='Основной бюджет');
+   let changed=await read(page);
    assert.deepEqual(changed.entries.slice(0,-1),seed.entries);
    assert.equal(changed.entries.at(-1).amount,7.25);
    assert.equal(changed.entries.at(-1).budgetId,'travel');
+   await feed.locator('.entry').filter({hasText:'7,25'}).first().tap();
+   const editor=page.locator('.transaction-editor');await editor.waitFor();
+   await editor.locator('.budget-amount-display').tap();
+   await modal.locator('input').fill('280');await modal.locator('.save-circle').tap();
+   await editor.locator('.save-circle').tap();await editor.waitFor({state:'hidden'});await caption.waitFor();
+   const updated=await read(page);
+   assert.deepEqual(updated.entries.slice(0,-1),seed.entries);
+   assert.deepEqual(updated.entries.at(-1),{...changed.entries.at(-1),amount:280,currency:'THB',rates:seed.rates});changed=updated;
+   console.log('add + edit OK');
    await nav('Ещё');await page.locator('.setting-data').tap();
    const picker=page.waitForEvent('filechooser');await page.getByLabel('Импорт данных',{exact:true}).tap();
    await (await picker).setFiles({name:'test.json',mimeType:'application/json',buffer:bytes});
@@ -146,7 +179,40 @@ try{
    await page.locator('.app-dialog').waitFor({state:'hidden'});
    const restored=await read(page);
    assert.deepEqual(restored,{...seed,revision:changed.revision+1});
+   if(width===390){
+     await nav('Главная');await caption.waitFor();
+     await page.clock.install();
+     await choose('Travel');await page.clock.fastForward(121000);
+     assert.equal(await caption.textContent(),'Основной бюджет');
+     await choose('Travel');await quick.locator('input[data-money-edit]').tap();await tapKey(quick,'4');await page.clock.fastForward(121000);
+     assert.equal(await caption.textContent(),'Travel');
+     await tapKey(quick,'⌫');
+     await page.locator('.budget-number').tap();
+     await page.locator('.balance-centered .budget-amount-display').first().tap();
+     await page.clock.fastForward(121000);
+     assert.equal(await page.locator('.budget-screen .screen-heading h1').textContent(),'Travel');
+     await page.locator('.money-dialog header button').tap();
+     await page.locator('.budget-screen .back-button').tap();
+     await page.locator('nav.bottom-nav [aria-label="Ещё"]').tap();
+     await page.evaluate(()=>localStorage.setItem('wimm-wallet-return-minutes-v1','0'));
+     await page.reload();
+     await page.locator('nav.bottom-nav [aria-label="Главная"]').tap();
+     await page.locator('.home-budget-chooser button').waitFor();await choose('Travel');
+     await page.clock.fastForward(650000);assert.equal(await caption.textContent(),'Travel');
+     await quick.locator('input[data-money-edit]').tap();await tapKey(quick,'6');await quick.locator('.save-circle').tap();
+     await page.waitForFunction(()=>!document.querySelector('.quick-expense [data-money-edit]')?.value);
+     assert.equal(await caption.textContent(),'Travel');
+   }
+
+   const rollback=await read(page);
+   root=oldDir;
+   await page.evaluate(async()=> {const reg=await navigator.serviceWorker.ready;await reg.update()});
+   await page.waitForFunction(async cache=>(await caches.keys()).includes(cache),before[0]);
+   await page.reload();await nav('Главная');await page.locator('.wimm-pad').waitFor();assert.deepEqual(await read(page),rollback);
+   console.log('rollback OK');
+   await page.evaluate(async()=>{const registration=await navigator.serviceWorker.getRegistration();await registration?.unregister()});
+   await page.goto('about:blank');
    assert.deepEqual(errors,[]);
-   console.log('PASS',width,height,dpr);await context.close();
+   await context.close();console.log('PASS',width,height,dpr);
  }
-}catch(e){console.error(e);await last?.screenshot({path:'work/failed-webkit.png'});process.exitCode=1}finally{server.closeAllConnections();server.close();await browser.close()}
+}catch(e){console.error(e);await last?.screenshot({path:'work/'+(process.env.ENGINE||'webkit')+'-failed-webkit.png'});process.exitCode=1}finally{await browser.close();server.closeAllConnections();server.close();console.log("cleanup OK")}

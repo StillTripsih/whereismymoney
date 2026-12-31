@@ -159,9 +159,10 @@ export async function exportBackup(
 }
 
 // Append against the latest revision; retry a concurrent write without discarding it.
-export async function appendEntries(entries: Entry[]): Promise<State> {
+export async function appendEntries(entries: Entry[],check?:(latest:State)=>void): Promise<State> {
   for(let attempt=0;attempt<3;attempt++) {
     const latest=await loadState();
+    check?.(latest);
     const fresh=entries.filter(e=>!latest.entries.some(old=>old.id===e.id));
     if(!fresh.length) return latest;
     try { return await saveState({...latest,entries:[...latest.entries,...fresh]},latest.revision); }

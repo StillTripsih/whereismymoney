@@ -1,0 +1,358 @@
+html:root :is(body, #root) .page-screen .budget-editor .policy-hint {
+  pointer-events: none !important;
+}
+/* Selection is drawn around the icon, as in the quick expense row. */
+html:root
+  :is(body, #root)
+  :is(.picker-overlay.category-grid-picker .picker-options, .category-tiles)
+  > button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  padding: 4px 2px !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ink, var(--user-ink)) !important;
+  min-width: 0 !important;
+  min-height: 82px !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  touch-action: manipulation;
+}
+html:root :is(body, #root) .picker-overlay.category-grid-picker .picker-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px 6px !important;
+}
+html:root
+  :is(body, #root)
+  .picker-overlay.category-grid-picker
+  .picker-options
+  .category-option {
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 5px !important;
+  color: inherit !important;
+}
+html:root
+  :is(body, #root)
+  :is(.picker-overlay.category-grid-picker .picker-options, .category-tiles)
+  > button
+  .entry-icon {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: min(100%, 82px) !important;
+  height: 46px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 99px !important;
+  color: inherit !important;
+  outline: none !important;
+  filter: none !important;
+}
+html:root
+  :is(body, #root)
+  :is(.picker-overlay.category-grid-picker .picker-options, .category-tiles)
+  > button
+  .entry-icon
+  svg {
+  width: 25px !important;
+  height: 25px !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+  stroke-width: 1.5 !important;
+  fill: none !important;
+}
+html:root
+  :is(body, #root)
+  :is(.picker-overlay.category-grid-picker .picker-options, .category-tiles)
+  > button[aria-pressed='true']
+  .entry-icon {
+  background: var(
+    --picked,
+    color-mix(in srgb, var(--user-accent) 12%, transparent)
+  ) !important;
+  box-shadow: var(
+    --active-shadow,
+    inset 0 0 0 1px var(--user-accent)
+  ) !important;
+  color: var(--user-accent) !important;
+}
+html:root
+  :is(body, #root)
+  .picker-overlay.category-grid-picker
+  .picker-options
+  .category-option
+  > span:last-child,
+html:root :is(body, #root) .category-tiles > button > small {
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  font:
+    400 clamp(11px, 2.95vw, 13px)/1.25 -apple-system,
+    'Segoe UI',
+    sans-serif !important;
+  text-align: center !important;
+  text-wrap: balance;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  color: inherit !important;
+  max-height: none !important;
+  height: auto !important;
+}
+html:root
+  :is(body, #root)
+  :is(.picker-overlay.category-grid-picker .picker-options, .category-tiles)
+  > button:active
+  .entry-icon {
+  background: color-mix(
+    in srgb,
+    var(--user-accent) 20%,
+    transparent
+  ) !important;
+}
+html:root :is(body, #root) .page-screen .budget-editor .budget-adjust-actions,
+html:root :is(body, #root) .page-screen .budget-editor .budget-footer .policy-inline {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.24fr) !important;
+  gap: 7px !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+html:root :is(body, #root) .page-screen .budget-editor .budget-footer .policy-inline {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+html:root :is(body, #root) .page-screen .budget-editor .budget-footer {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  gap: 10px !important;
+  padding-bottom: 10px !important;
+}
+html:root :is(body, #root) .page-screen .budget-editor .budget-footer > .field {
+  flex: 1 1 252px !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:root :is(body, #root) .page-screen .budget-editor .budget-footer > .save-circle {
+  flex: none !important;
+  margin: 0 !important;
+}
+html:root
+  :is(body, #root)
+  .page-screen
+  .budget-editor
+  :is(.budget-adjust-actions, .budget-footer .policy-inline)
+  > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 48px !important;
+  padding: 7px 3px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+  border-radius: 17px !important;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--ink, var(--user-ink)) 11%, transparent),
+    color-mix(in srgb, var(--ink, var(--user-ink)) 5%, transparent)
+  ) !important;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--ink, var(--user-ink)) 16%, transparent) !important;
+  border: 0 !important;
+  color: var(--ink, var(--user-ink)) !important;
+  transform: none !important;
+  touch-action: manipulation;
+}
+html:root
+  :is(body, #root)
+  .page-screen
+  .budget-editor
+  .budget-footer
+  .policy-inline
+  > button {
+  min-height: 80px !important;
+}
+html:root
+  :is(body, #root)
+  .page-screen
+  .budget-editor
+  .budget-footer
+  .policy-inline
+  > button
+  svg {
+  width: 21px !important;
+  height: 21px !important;
+  stroke-width: 1.55 !important;
+  color: inherit !important;
+}
+html:root
+  :is(body, #root)
+  .page-screen
+  .budget-editor
+  .budget-adjust-actions
+  > .budget-amount-display
+  > span,
+html:root
+  :is(body, #root)
+  .page-screen
+  .budget-editor
+  .budget-footer
+  .policy-inline
+  > button
+  > small {
+  font:
+    500 clamp(12px, 3.2vw, 13px)/1.26 -apple-system,
+    'Segoe UI',
+    sans-serif !important;
+  text-align: center !important;
+  letter-spacing: -0.015em !important;
+  white-space: nowrap !important;
+  color: inherit !important;
+  max-width: 100% !important;
+}
+html:root
+  :is(body, #root)
+  .page-screen
+  .budget-editor
+  :is(.budget-adjust-actions, .budget-footer .policy-inline)
+  > button:is([aria-pressed='true'], [aria-expanded='true'], :active) {
+  color: var(--user-accent) !important;
+  background: color-mix(
+    in srgb,
+    var(--user-accent) 13%,
+    transparent
+  ) !important;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--user-accent) 62%, transparent) !important;
+}
+html:root
+  :is(body, #root)
+  :is(
+    .picker-overlay.category-grid-picker .picker-options,
+    .category-tiles,
+    .budget-adjust-actions,
+    .policy-inline
+  )
+  > button:focus-visible {
+  outline: 2px solid var(--user-accent) !important;
+  outline-offset: -2px !important;
+}
+@media (max-width: 365px) {
+  html:root
+    :is(body, #root)
+    .page-screen
+    .budget-editor
+    .budget-adjust-actions
+    > .budget-amount-display
+    > span {
+    font-size: 11px !important;
+  }
+  html:root :is(body, #root) .page-screen .budget-editor .budget-footer > .field {
+    flex-basis: 100% !important;
+  }
+}
+
+/* Leave the icon and confirmation columns fixed while longer labels wrap. */
+html[data-glass] :is(body, #root) .screen-window .screen-bar:has(.screen-heading h1) {
+  height: auto !important;
+  min-height: 68px !important;
+  flex-shrink: 0 !important;
+}
+html[data-glass] :is(body, #root) .screen-window .screen-heading h1,
+html[data-glass] #root .phone.home-minimal .home-day .entry .entry-copy b {
+  min-width: 0 !important;
+  height: auto !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+}
+html[data-glass] #root .phone.home-minimal .home-day .entry {
+  height: auto !important;
+  min-height: 56px !important;
+}
+html[data-glass] :is(body, #root) .wheel-overlay > section > header > span {
+  font: 600 17px/1.32 var(--body) !important;
+  letter-spacing: normal !important;
+  overflow-wrap: anywhere;
+}
+html[data-glass] :is(body, #root) .screen-window .transaction-editor .transaction-amount-row {
+  grid-template-columns: minmax(0, 1fr) 44px !important;
+}
+html[data-glass] #root .phone .account-wallet .wallet-total-controls {
+  gap: 6px !important;
+}
+html[data-glass] #root .phone .account-wallet .wallet-total-controls strong {
+  font-variant-numeric: tabular-nums;
+}
+html[data-glass] :is(body, #root) .screen-window .budget-name-title,
+html[data-glass] :is(body, #root) .category-editor-overlay section .plain-input {
+  font: 500 16px/1.35 var(--body) !important;
+  min-height: 44px;
+}
+html[data-glass] :is(body, #root) .screen-window .category-editor-overlay .icon-library > button {
+  min-height: 48px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+html[data-glass] :is(body, #root) .screen-window .category-editor-overlay .icon-library > button .entry-icon {
+  height: 40px !important;
+}
+
+html[data-glass] :is(body, #root) .budget-editor .budget-period > div > span {
+  font-size: 33px !important;
+  line-height: 1 !important;
+}
+html[data-glass] :is(body, #root) .app-dialog.delete-confirm {
+  width: min(320px, calc(100vw - 40px)) !important;
+  max-width: 320px !important;
+  gap: 12px !important;
+}
+html[data-glass] :is(body, #root) .app-dialog.delete-confirm :is(
+  [data-slot='alert-dialog-title'], [data-slot='alert-dialog-description']
+) {
+  display: block !important;
+  position: static !important;
+  clip: auto !important;
+  clip-path: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  color: var(--ink) !important;
+  font: 600 17px/1.35 var(--body) !important;
+  text-align: center;
+}
+html[data-glass] :is(body, #root) .app-dialog.delete-confirm [data-slot='alert-dialog-description'] {
+  color: var(--sub) !important;
+  font: 400 14px/1.4 var(--body) !important;
+  margin-bottom: 6px !important;
+}

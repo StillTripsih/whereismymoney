@@ -7,4 +7,7 @@ import './current-layout.css';
 import './motion-budget.css';
 import './home-keypad-fit.css';
 import './money-input.css';
+import './finish.css';
+import './rhythm.css';
+import './rhythm-controls.css';
 createRoot(document.getElementById('root')!).render(<><FinanceApp /><IconHints/></>);

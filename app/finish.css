@@ -1,0 +1,123 @@
+/* Paint only. Geometry and interaction stay with the production components. */
+:root {
+  --paper: var(--user-ink,#fcfafb);
+  --base: var(--user-bg,#09090b);
+  --signal: var(--user-accent,#ed2946);
+  --ruby: color-mix(in srgb,var(--signal) 76%,var(--paper));
+  --fog: color-mix(in srgb,var(--paper) 72%,var(--base));
+  --hair: color-mix(in srgb,var(--paper) 10%,transparent);
+  --plate: linear-gradient(155deg,color-mix(in srgb,var(--base) 89%,var(--paper)),color-mix(in srgb,var(--base) 96%,var(--paper)));
+  --gloss: inset 0 1px 0 var(--hair),inset 0 -1px 0 #0002,0 3px 6px #0003;
+  --accent-face: linear-gradient(155deg,color-mix(in srgb,var(--signal) 93%,#fff),color-mix(in srgb,var(--signal) 77%,#16050c));
+}
+body .phone {
+  background: radial-gradient(ellipse 95% 48% at 85% 0%,color-mix(in srgb,var(--signal) 6%,transparent),transparent),var(--base)!important;
+  color:var(--paper)!important;
+}
+body .phone.home-minimal .home-top,
+body .phone .analysis-fixed {
+  background: radial-gradient(ellipse at 105% -15%,color-mix(in srgb,var(--signal) 14%,transparent),transparent 65%),var(--plate)!important;
+  box-shadow:inset 0 0 0 1px var(--hair),inset 0 1px 0 var(--hair)!important;
+  border-radius:26px!important;
+}
+body .phone.home-minimal .home-top .daily-summary,
+body .phone .analysis-fixed .analysis-header {background:transparent!important}
+body .phone.home-minimal .home-top .budget-number:not(.over-budget),
+body .phone.home-minimal .home-top .budget-number:not(.over-budget)>span,
+body .phone .analysis-page .analysis-balance,
+body .phone .account-wallet .wallet-total-row,
+body .phone .account-wallet .wallet-total-row>span,
+body .phone .account-wallet .account-wallet-row button:not(.account-edit),
+body .page-screen .screen-heading h1 {
+  color:var(--paper)!important;
+  text-shadow:0 2px 8px #0002!important;
+}
+body .phone.home-minimal .home-top .budget-number small,
+body .phone.home-minimal .home-top .budget-number.over-budget,
+body .phone.home-minimal .home-budget-chooser .budget-picker-trigger,
+body .phone.home-minimal .home-top .daily-progress .spent-word,
+body .phone .account-wallet .account-edit {color:var(--ruby)!important}
+body .phone.home-minimal .home-top .home-budget-name {
+  color:var(--paper)!important;
+  text-shadow:0 0 .35px currentColor;
+}
+body .phone.home-minimal .home-top .daily-progress {background:var(--hair)!important}
+body .phone.home-minimal .home-top .daily-progress i {background:linear-gradient(90deg,var(--signal),var(--ruby))!important}
+body .phone.home-minimal .home-top .daily-metrics button,
+body .phone .analysis-dates .date-trigger,
+body .phone .analysis-periods button:not([aria-pressed=true]),
+body .phone .bottom-nav button:not(.active),
+body .phone .quick-expense .entry-methods button {color:var(--fog)!important}
+body .phone.home-minimal .home-top .daily-metrics button b,
+body .phone .analysis-category-totals button b,
+body .phone .menu-item,
+body .phone .quick-expense .money-line,
+body .phone .quick-expense input[data-money-edit] {color:var(--paper)!important}
+body .phone.home-minimal .home-top .quick-categories {
+  background:color-mix(in srgb,var(--base) 80%,transparent)!important;
+  border-color:var(--hair)!important;
+  box-shadow:inset 0 1px 4px #0002!important;
+}
+body .phone .bottom-nav button.active,
+body .phone.home-minimal .home-top .quick-categories>button.chosen {
+  background:color-mix(in srgb,var(--signal) 18%,transparent)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--signal) 26%,transparent)!important;
+  color:var(--ruby)!important;
+}
+body :is(.phone,.page-screen,.money-dialog) .wimm-pad button[data-key] {
+  background:var(--plate)!important;
+  box-shadow:var(--gloss)!important;
+  border-radius:17px!important;
+  color:var(--paper)!important;
+  font-weight:450;
+}
+body :is(.phone,.page-screen,.money-dialog) .wimm-pad button[data-key]:is(:nth-child(4n),[data-key="="],[data-key="⌫"]) {
+  color:var(--ruby)!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--signal) 13%,transparent),transparent),var(--plate)!important;
+}
+body :is(.phone,.page-screen,.money-dialog) .money-line .save-circle,
+body .page-screen .budget-footer button.primary.save-circle {
+  background:var(--accent-face)!important;
+  border-color:transparent!important;
+  box-shadow:var(--gloss)!important;
+  color:#fff!important;
+}
+body :is(.phone,.page-screen,.money-dialog) .money-line .save-circle:disabled {
+  background:var(--plate)!important;
+  color:var(--fog)!important;
+}
+body .phone.home-minimal .home-transactions .home-day h2,
+body .phone.home-minimal .home-transactions .home-day .entry .entry-copy small,
+body .phone.home-minimal .home-transactions .entry-money .entry-currency {color:var(--fog)!important}
+body .phone.home-minimal .home-transactions .home-day.yesterday {opacity:.84}
+body .phone.home-minimal .home-transactions .home-day .entry .entry-money {color:var(--paper)!important}
+body .phone.home-minimal .home-transactions .home-day .entry .entry-copy>b {
+  display:block!important;
+  font-size:12px!important;line-height:1.3!important;
+  color:var(--paper)!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body .phone .home-transactions .home-day .entry {box-shadow:inset 0 -1px 0 var(--hair)!important}
+body .page-screen .screen-window,body dialog.money-dialog,
+body .budget-select-window,body .picker-overlay.picker-overlay>section,
+body .wheel-overlay>section,body .category-editor-overlay>section,body .app-dialog,
+body .phone .account-wallet :is(.wallet-total,.account-wallet-list),
+body .phone .analysis-fixed .analysis-chart-block {
+  background:var(--plate)!important;
+  border-color:var(--hair)!important;
+  box-shadow:inset 0 1px 0 var(--hair),0 16px 36px #0003!important;
+  color:var(--paper)!important;
+}
+body .page-screen.budget-screen :is(.budget-period-presets,.budget-footer) button:not([aria-pressed=true]):not(.primary),
+body .page-screen.budget-screen :is(.date-trigger,.picker-button),
+body .page-screen.budget-screen .budget-amount-display,
+body .budget-select-options button:not([aria-pressed=true]) {color:var(--paper)!important}
+.wallet-label {display:flex;gap:6px;align-items:center;font-size:12px;color:var(--fog);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference) {
+  body .wimm-pad button[data-key],body .money-line .save-circle {transition:box-shadow 90ms ease,color 90ms ease}
+}
+body :is(.phone,.page-screen,.money-dialog) .wimm-pad button[data-key]:enabled:active,
+body :is(.phone,.page-screen,.money-dialog) .money-line .save-circle:enabled:active {
+  box-shadow:inset 0 3px 8px #0007,inset 0 0 0 1px var(--ruby)!important;
+  transition:none;
+}

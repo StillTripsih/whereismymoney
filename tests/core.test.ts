@@ -8,6 +8,7 @@ import {shiftDate} from '../lib/finance';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import 'fake-indexeddb/auto';
+import './wallet-policy.test.js';
 import {
   calculate,
   convert,

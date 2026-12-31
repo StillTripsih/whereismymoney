@@ -1,3 +1,4 @@
+import {WalletLabel} from './wallet-controls';
 import {ReceiptPhotoButton} from './receipt-photo-button';
 import {BudgetAmount} from './budget-amount';
 import {AmountKeypad} from './amount-keypad';
@@ -329,6 +330,7 @@ export function EntryForm({
         )
       }
     >
+      <WalletLabel data={data} id={old?.budgetId||draft.budgetId}/>
       {old&&mode==='form'&&<Picker value={category} onChange={setCategory} options={options} label={tr("Категория")}/>}
       {error && (
         <div className="error" role="alert">

@@ -1,3 +1,6 @@
+import {readInterval,useWalletReturn,walletText} from './wallet-controls';
+import {entryBudgetId} from '@/lib/finance';
+import {walletName,walletSignature} from '@/lib/wallet-policy';
 import {captureDailyPlans} from '@/lib/budget-motion';
 import {recordNewBudgets} from '@/lib/budget-history';
 import {AnalysisPanel} from './analysis-panel';
@@ -127,6 +130,28 @@ export default function FinanceApp() {
   useColors(data.colorTheme);
   useEffect(()=>setDisplay(data.display),[data.display]);
   useEffect(()=>{if(!ready)return;registerLanguagePacks(data.languagePacks||[]);if(data.language&&getLanguage()!==data.language)setLanguage(data.language)},[ready,data.language,data.languagePacks]);
+  const [quickValue,setQuickValue]=useState('');
+  const [quickCat,setQuickCat]=useState('');
+  const [minutes]=useState(readInterval);
+  const [finished,setFinished]=useState(0);
+  const savedForm=useRef(false);
+  const hasQuick=!!(quickValue||quickCat);
+  const selectedSignature=walletSignature(data,trackedBudget);
+  const quickSignature=useRef(selectedSignature);
+  if(!hasQuick)quickSignature.current=selectedSignature;
+  function selectWallet(id:string){
+    setTrackedBudget(id);
+    const wallet=id==='main'?data.budget:data.categoryBudgets?.find(b=>b.id===id);
+    setDisplay(wallet?.currency||data.display);
+  }
+  function finishExpense(){setFinished(n=>n+1)}
+  function closeForm(){
+    setDraft(null);
+    if(savedForm.current&&!hasQuick)finishExpense();
+    savedForm.current=false;
+  }
+  useWalletReturn(minutes,!!data.budget,trackedBudget,
+    !!(view!=='overview'||!ready||draft||settings||saving||confirm||hasQuick),finished,()=>selectWallet('main'));
   const [homeSearch,setHomeSearch]=useState('');
   const [statsRates,setStatsRates]=useState<State['rates']|null>(null);
   useEffect(()=>{if(!['stats','history'].includes(view))return;const controller=new AbortController();(data.rateProvider==='manual'?Promise.resolve(data.rates):fetchCurrentRates(data.rateProvider,controller.signal)).then(setStatsRates).catch(()=>{});return()=>controller.abort()},[view,display,data.rateProvider]);
@@ -290,7 +315,14 @@ export default function FinanceApp() {
     } else {
       if(busy.current || !ready) throw Error(tr("Дождитесь загрузки или сохранения"));
       busy.current=true; setSaving(true);
-      try { const saved=await appendEntries(entries); stateRef.current=saved; setData(saved); setError(''); }
+      try { const saved=await appendEntries(entries,latest=>{
+        for(const entry of entries){
+          const id=entry.budgetId||'main';
+          if((id!=='main'&&!latest.categoryBudgets?.some(b=>b.id===id))||
+             walletSignature(latest,id)!==walletSignature(data,id))throw Error(walletText(6));
+        }
+      });
+      if(draft&&!oldId&&entries.some(e=>e.kind==='expense'))savedForm.current=true; stateRef.current=saved; setData(saved); setError(''); }
       finally {busy.current=false;setSaving(false);}
     }
     setMessage(
@@ -461,7 +493,7 @@ export default function FinanceApp() {
   }
   useEffect(() => {
     const refresh = () => {
-      if (!draft && !settings && !busy.current)
+      if (!draft && !settings && !hasQuick && !busy.current && !document.querySelector('[role=dialog],dialog[open]'))
         loadState()
           .then((s) => {
             setData(s); registerLanguagePacks(s.languagePacks||[]);if(s.language)setLanguage(s.language);
@@ -478,7 +510,7 @@ export default function FinanceApp() {
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', visible);
     };
-  }, [draft, settings]);
+  }, [draft, settings,hasQuick]);
   const list = (entries: Entry[], compact = false) =>
     entries.length ? (
       <>
@@ -494,7 +526,7 @@ export default function FinanceApp() {
             />
             <span className="entry-copy">
               <b>
-                {compact ? '' : (e.note || categoryLabel(data.categories.find((c) => c.id === e.category)))}
+                {compact ? walletName(data,entryBudgetId(e),tr('Основной бюджет'),e.budgetName) : (e.note || categoryLabel(data.categories.find((c) => c.id === e.category)))}
               </b>
               <small>
                 {e.date.split('-').reverse().join('.')} · {new Intl.DateTimeFormat(localeCode(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Bangkok'}).format(new Date(e.created))}
@@ -503,7 +535,7 @@ export default function FinanceApp() {
                     data.categories.find((c) => c.id === e.category)?.name}
               </small>
             </span>
-            <span className="entry-money">{e.kind==='income'?'+':''}{new Intl.NumberFormat(localeCode(),{maximumFractionDigits:display==='THB'?0:2}).formatToParts(convert(e.amount,e.currency,display,data.rates)??e.amount).map(p=>p.type==='group'?'\u202f':p.value).join('')}<small className="entry-currency">{symbols[convert(e.amount,e.currency,display,data.rates)===null?e.currency:display]}</small></span>
+            {compact ? <span className="entry-money">{new Intl.NumberFormat(localeCode(),{maximumFractionDigits:2}).formatToParts(e.amount).map(p=>p.type==='group'?'\u202f':p.value).join('')}<small className="entry-currency"> {e.currency}</small></span> : <span className="entry-money">{e.kind==='income'?'+':''}{new Intl.NumberFormat(localeCode(),{maximumFractionDigits:display==='THB'?0:2}).formatToParts(convert(e.amount,e.currency,display,data.rates)??e.amount).map(p=>p.type==='group'?'\u202f':p.value).join('')}<small className="entry-currency">{symbols[convert(e.amount,e.currency,display,data.rates)===null?e.currency:display]}</small></span>}
             <ChevronRight size={14} color="#777" />
           </button>
         ))}
@@ -566,9 +598,12 @@ export default function FinanceApp() {
       </div>
       {view === 'overview' && (
         <>
-          <BudgetHome onOpenWallet={()=>nav('savings')} tracked={trackedBudget} setTracked={id=>{setTrackedBudget(id);const budget=id==="main"?data.budget:data.categoryBudgets?.find(b=>b.id===id);if(budget)setDisplay(budget.currency)}} onBudgets={async (categoryBudgets,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,categoryBudgets,entries:[...data.entries,...adjustments]}))}} data={data} day={currentDay} ready={ready} onBudget={async (budget,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,budget,entries:[...data.entries,...adjustments]}));setMessage(tr("Бюджет сохранён"))}} onSave={saveEntries} onDraft={openDraft}>
+          <BudgetHome onOpenWallet={()=>nav('savings')} tracked={trackedBudget} setTracked={selectWallet} expr={quickValue} setExpr={setQuickValue} selected={quickCat} setSelected={setQuickCat} finished={finishExpense} onBudgets={async (categoryBudgets,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,categoryBudgets,entries:[...data.entries,...adjustments]}))}} data={data} day={currentDay} ready={ready} onBudget={async (budget,adjustments=[])=>{await persist(recordNewBudgets(data,{...data,budget,entries:[...data.entries,...adjustments]}));setMessage(tr("Бюджет сохранён"))}} onSave={entries=>{
+            if(hasQuick&&quickSignature.current!==selectedSignature)throw Error(walletText(6));
+            return saveEntries(entries);
+          }} onDraft={openDraft}>
 
-          <HomeTransactions entries={analysisEntries(data,trackedBudget)} categories={data.categories} render={entries=>list(entries,true)}/></BudgetHome>
+          <HomeTransactions entries={data.entries} categories={data.categories} render={entries=>list(entries,true)}/></BudgetHome>
         </>
       )}
       {view==='stats'&&<AnalysisPanel data={data} day={currentDay} initialBudget={trackedBudget} onEntry={e=>openDraft({entry:e})}/>}
@@ -604,7 +639,7 @@ export default function FinanceApp() {
       {view === 'more' && (
         <>
           <button className="language-settings-icon" data-direct-action="true" aria-label={tr('Язык')} onClick={()=>openSettings('language')}><Languages/></button><ThemeSettings saved={data.userColors} value={data.colorTheme} onSave={async(colorTheme,userColors)=>{await persist({...data,colorTheme,userColors});setMessage(tr("Цвета сохранены"))}}/>
-          <button className="menu-item setting-budget" onClick={()=>openSettings("budgets")}><Wallet/><span>{tr("Бюджеты")}<br/>{tr("Быстрые категории")}</span></button><UpdateButton disabled={!ready||saving}/><p className="update-invite">{tr("Может быть, что-то интересное добавилось — попробую обновить.")}</p>
+          <button className="menu-item setting-budget" onClick={()=>openSettings("budgets")}><Wallet/><span>{tr("Бюджеты")}<br/>{tr("Быстрые категории")}</span></button><UpdateButton disabled={!ready||saving||hasQuick}/><p className="update-invite">{tr("Может быть, что-то интересное добавилось — попробую обновить.")}</p>
           <button className="menu-item setting-ai" onClick={() => openSettings('ai')}>
             <Settings size={21} />
             {tr("Gemini · чеки и голос")}<ChevronRight />
@@ -621,7 +656,7 @@ export default function FinanceApp() {
           <button className="menu-item setting-guide" onClick={()=>openSettings('guide')}><BookOpen/><span>{tr("Руководство")}</span></button>
           <ShareAppButton/><button className="menu-item setting-install" onClick={() => openSettings('install')}>
             <Plus size={21} />
-            {tr('Install on your phone')}
+            {tr('Установить на телефон')}
             <ChevronRight />
           </button>
           <section className="section">

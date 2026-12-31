@@ -1,0 +1,1682 @@
+html[data-glass] body {
+  --tone: color-mix(in srgb, var(--ink) 10%, transparent);
+  --accent-wash: color-mix(in srgb, var(--a) 15%, transparent);
+  --body: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif, sans-serif;
+  --numbers: var(--body);
+  --price: var(--numbers);
+  --key: var(--numbers);
+  --grain: linear-gradient(transparent, transparent);
+  --edge:
+    inset 0 1px color-mix(in srgb, var(--user-accent) 12.94%, transparent),
+    inset 0 -1px #0002, 0 3px 6px #0002;
+  --blur: 14px;
+  --r: 16px;
+  --weight: 600;
+  --size: 62px;
+  --spacing: -0.05em;
+  --tone2: var(--tone);
+  --bar: linear-gradient(90deg, var(--a), var(--shine));
+  --strokes: 1.65;
+  --strong: var(--ink);
+  --tags: var(--a);
+  --picked: var(--accent-wash);
+  --key-bg: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--user-accent) 9.41%, transparent),
+    color-mix(in srgb, var(--user-accent) 3.53%, transparent)
+  );
+  --key-shadow: var(--edge);
+  --key-weight: 400;
+  --key-size: 27px;
+  --op-bg: var(--accent-wash);
+  --op-fg: var(--a);
+  --category-bg: transparent;
+  --category-line: none;
+  --pad-bg: transparent;
+  --pad-shadow: none;
+  --track: var(--tone);
+  --active-shadow: none;
+  --active-fg: var(--a);
+  --action: var(--a);
+  --radius: 18px;
+  --letter: 0;
+  --copy: var(--ink);
+}
+html[data-glass] #root .phone.home-minimal {
+  color: var(--ink) !important;
+  background: var(--grain), var(--wall) !important;
+}
+html[data-glass] #root .phone.home-minimal *,
+html[data-glass] #root .phone.home-minimal *::after,
+html[data-glass] #root .phone.home-minimal *::before {
+  transition: none !important;
+  animation: none !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  :is(
+    .home-top,
+    .daily-summary,
+    .quick-categories,
+    .home-lower,
+    .quick-expense,
+    .money-line,
+    .bottom-nav,
+    .home-transactions
+  ) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .budget-number span {
+  font-family: var(--price) !important;
+  font-weight: var(--weight) !important;
+  font-size: var(--size) !important;
+  letter-spacing: var(--spacing) !important;
+  line-height: 61.152px !important;
+  color: var(--strong) !important;
+  text-shadow: var(--text-light, none) !important;
+  font-style: var(--slant, normal) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .budget-number {
+  text-shadow: none !important;
+  color: var(--strong) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .budget-number small {
+  font: 500 17px/12px var(--body) !important;
+  color: var(--tags) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .home-budget-name {
+  font: 600 14px/16.8px var(--body) !important;
+  letter-spacing: var(--letter) !important;
+  color: var(--copy) !important;
+  text-shadow: none !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .daily-progress {
+  background: var(--track) !important;
+  border-radius: var(--line-radius, 8px) !important;
+  box-shadow: none !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .daily-progress i {
+  background: var(--bar) !important;
+  border-radius: var(--line-radius, 8px) !important;
+  box-shadow: var(--halo, none) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .spent-word,
+html[data-glass] #root .phone.home-minimal .home-top .spent-word span {
+  color: var(--sub) !important;
+  font-weight: 650 !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .daily-metrics button b {
+  font: var(--value-weight, 600) 16px/18.85px var(--numbers) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--ink) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .daily-metrics button svg,
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .home-top
+  .budget-picker-trigger
+  svg {
+  color: var(--tags) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .quick-categories {
+  background: var(--category-bg) !important;
+  box-shadow: var(--category-line) !important;
+  border-radius: var(--radius) !important;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+html[data-glass] #root .phone.home-minimal button svg {
+  stroke-width: var(--strokes) !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .home-top
+  .quick-categories
+  button:not(.chosen),
+html[data-glass] #root .phone.home-minimal .entry-methods button,
+html[data-glass] #root .phone.home-minimal .bottom-nav button:not(.active),
+html[data-glass] #root .phone.home-minimal .home-day .entry-icon {
+  color: var(--sub) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .home-top
+  .quick-categories
+  button.chosen,
+html[data-glass] #root .phone.home-minimal .bottom-nav button.active {
+  background: var(--picked) !important;
+  color: var(--active-fg) !important;
+  box-shadow: var(--active-shadow) !important;
+  border-radius: var(--radius) !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  :is(.bottom-nav, .quick-categories, .entry-methods, .home-day)
+  button
+  svg,
+html[data-glass] #root .phone.home-minimal .home-day .entry-icon svg,
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .quick-categories
+  button
+  .entry-icon {
+  color: inherit !important;
+}
+html[data-glass] #root .phone.home-minimal .money-line .wimm-value {
+  border-color: var(--a) !important;
+  box-shadow: none !important;
+  color: var(--a) !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .money-line
+  .wimm-value
+  input[data-money-edit] {
+  font-family: var(--numbers) !important;
+  font-size: 28px !important;
+  font-weight: var(--value-weight, 600) !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--a) !important;
+}
+html[data-glass] #root .phone.home-minimal .money-line .wimm-value small {
+  font-family:
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif !important;
+  color: var(--tags) !important;
+}
+html[data-glass] #root .phone.home-minimal .money-line .save-circle {
+  background: var(--action) !important;
+  color: var(--on) !important;
+  box-shadow: var(--check-shadow, var(--edge)) !important;
+  border-radius: var(--radius) !important;
+}
+html[data-glass] #root .phone.home-minimal .money-line .save-circle svg {
+  color: var(--on) !important;
+  stroke-width: 3.2 !important;
+}
+html[data-glass] #root .phone.home-minimal .wimm-pad {
+  background: var(--pad-bg) !important;
+  border-radius: var(--pad-r, var(--r)) !important;
+  box-shadow: var(--pad-shadow) !important;
+}
+html[data-glass] #root .phone.home-minimal .wimm-pad button[data-key] {
+  font: var(--key-weight) var(--key-size)/1 var(--key) !important;
+  color: var(--ink) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--key-shadow) !important;
+  background: var(--key-bg) !important;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .wimm-pad
+  button[data-key]:is(:nth-child(4n), [data-key='='], [data-key='⌫']) {
+  background: var(--op-bg) !important;
+  color: var(--op-fg) !important;
+  box-shadow: var(--op-shadow, var(--key-shadow)) !important;
+  font-weight: var(--op-weight, 500) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-day h2 {
+  font: 600 13px/15.95px var(--body) !important;
+  color: var(--sub) !important;
+  letter-spacing: var(--letter) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-transactions .home-day .entry {
+  box-shadow: var(--row, inset 0 -1px var(--tone)) !important;
+  color: var(--ink) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-day .entry .entry-copy b {
+  font: 600 13px/15.6px var(--body) !important;
+  color: var(--copy) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-day .entry .entry-copy small {
+  font: 400 11px/13.05px var(--body) !important;
+  color: var(--sub) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-day .entry .entry-money {
+  font: var(--value-weight, 600) 20px/26.1px var(--numbers) !important;
+  color: var(--ink) !important;
+}
+html[data-glass] #root .phone.home-minimal .home-day .entry .entry-currency {
+  color: var(--sub) !important;
+  font: 600 10px/13px var(--body) !important;
+}
+
+html[data-glass] body nav.bottom-nav button:not(.active) {
+  color: var(--sub) !important;
+  background: transparent !important;
+}
+html[data-glass] body nav.bottom-nav button.active {
+  background: var(--picked) !important;
+  color: var(--active-fg) !important;
+  box-shadow: var(--active-shadow) !important;
+  border-radius: var(--radius) !important;
+}
+html[data-glass] body nav.bottom-nav button svg {
+  stroke-width: var(--strokes) !important;
+  color: inherit !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .home-top
+  .quick-categories
+  button:not(.chosen)
+  svg {
+  opacity: 1 !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .home-top
+  .quick-categories
+  button:not(.chosen) {
+  opacity: 1 !important;
+}
+html[data-glass] #root .phone.home-minimal .home-top .daily-metrics button svg {
+  color: var(--tags) !important;
+}
+html[data-glass='02'] body {
+  --ink: color-mix(in srgb, var(--user-accent) 98%, #000);
+  --sub: color-mix(in srgb, var(--user-accent) 85%, #000);
+  --a: color-mix(in srgb, var(--user-accent) 82%, #000);
+  --shine: color-mix(in srgb, var(--user-accent) 95%, #000);
+  --on: color-mix(in srgb, var(--user-bg) 93.2%, var(--user-accent));
+  --wall:
+    radial-gradient(
+      ellipse at 40% -5%,
+      color-mix(in srgb, var(--user-accent) 13.07%, transparent),
+      transparent 40%
+    ),
+    linear-gradient(
+      116deg,
+      color-mix(in srgb, var(--user-bg) 97.6%, var(--user-accent)) 15%,
+      color-mix(in srgb, var(--user-bg) 86.05%, var(--user-accent)) 36%,
+      color-mix(in srgb, var(--user-bg) 92.65%, var(--user-accent)) 47%,
+      color-mix(in srgb, var(--user-bg) 95.95%, var(--user-accent)) 61%,
+      color-mix(in srgb, var(--user-bg) 98.15%, var(--user-accent)) 88%
+    );
+  --price: 'Segoe UI';
+  --numbers: 'Segoe UI';
+  --weight: 300;
+  --size: 68px;
+  --spacing: 0.025em;
+  --key-weight: 300;
+  --key-size: 31px;
+  --value-weight: 400;
+  --letter: 0.08em;
+  --r: 0;
+  --radius: 50px;
+  --pad-r: 25px;
+  --strokes: 1.35;
+  --key-bg: transparent;
+  --key-shadow: none;
+  --op-bg: transparent;
+  --op-fg: color-mix(in srgb, var(--user-accent) 86%, #000);
+  --blur: 0;
+  --pad-bg: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--user-accent) 13.78%, transparent),
+    color-mix(in srgb, var(--user-accent) 2.82%, transparent)
+  );
+  --pad-shadow:
+    inset 0 1px color-mix(in srgb, var(--user-accent) 31.29%, transparent),
+    inset 0 -1px color-mix(in srgb, var(--user-accent) 9.04%, transparent),
+    0 10px 25px rgb(0 0 0 / 0.17647058823529413);
+  --picked: color-mix(in srgb, var(--user-accent) 10.53%, transparent);
+  --active-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--user-accent) 38%, transparent);
+  --action: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--user-accent) 98%, #000),
+    color-mix(in srgb, var(--user-accent) 80%, #000)
+  );
+  --track: rgb(0 0 0 / 0.5019607843137255);
+  --halo: 0 0 16px color-mix(in srgb, var(--user-accent) 41.73%, transparent);
+  --text-light: 0 0 25px
+    color-mix(in srgb, var(--user-accent) 32.44%, transparent);
+}
+html[data-glass='02']
+  #root
+  .phone.home-minimal
+  .wimm-pad
+  button[data-key]:nth-child(4n) {
+  box-shadow: inset 1px 0
+    color-mix(in srgb, var(--user-accent) 16.19%, transparent) !important;
+}
+html[data-glass] {
+  --user-ink: color-mix(in srgb, var(--user-accent) 98%, #000) !important;
+  --user-muted: color-mix(in srgb, var(--user-accent) 85%, #000) !important;
+  --user-soft: color-mix(
+    in srgb,
+    var(--user-bg) 89.35%,
+    var(--user-accent)
+  ) !important;
+  --user-surface: color-mix(
+    in srgb,
+    var(--user-bg) 94.85%,
+    var(--user-accent)
+  ) !important;
+  --user-border: color-mix(
+    in srgb,
+    var(--user-accent) 16.24%,
+    transparent
+  ) !important;
+  --ui-active-gradient: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--user-accent) 36%, #000),
+    color-mix(in srgb, var(--user-bg) 88.8%, var(--user-accent))
+  ) !important;
+  --ui-soft-panel: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--user-accent) 7.14%, transparent),
+    color-mix(in srgb, var(--user-accent) 2.85%, transparent)
+  ) !important;
+  --ui-sheet-gradient: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--user-bg) 88.25%, var(--user-accent)),
+    color-mix(in srgb, var(--user-bg) 93.75%, var(--user-accent)) 60%,
+    color-mix(in srgb, var(--user-bg) 95.95%, var(--user-accent))
+  ) !important;
+  --ui-elevated-surface: color-mix(
+    in srgb,
+    var(--user-bg) 94.3%,
+    var(--user-accent)
+  ) !important;
+  --control-edge: color-mix(
+    in srgb,
+    var(--user-accent) 12.96%,
+    transparent
+  ) !important;
+  --control-bg: color-mix(
+    in srgb,
+    var(--user-accent) 4.59%,
+    transparent
+  ) !important;
+  --ui-soft-line: color-mix(
+    in srgb,
+    var(--user-accent) 9.88%,
+    transparent
+  ) !important;
+  --ui-accent-glow: color-mix(
+    in srgb,
+    var(--user-accent) 8%,
+    transparent
+  ) !important;
+  --user-on-accent: color-mix(
+    in srgb,
+    var(--user-bg) 95.4%,
+    var(--user-accent)
+  ) !important;
+}
+html[data-glass] :is(body, #root) {
+  background: color-mix(
+    in srgb,
+    var(--user-bg) 98.15%,
+    var(--user-accent)
+  ) !important;
+  --danger: color-mix(in srgb, var(--user-accent) 70%, #000);
+  --thin: inset 0 -1px color-mix(in srgb, var(--user-accent) 8.97%, transparent);
+  --sheet:
+    radial-gradient(
+      ellipse at 2% 0%,
+      rgb(0 0 0 / 0.5686274509803921),
+      transparent 65%
+    ),
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--user-bg) 92.65%, var(--user-accent)),
+      color-mix(in srgb, var(--user-bg) 96.5%, var(--user-accent))
+    );
+  --veil: rgb(0 0 0 / 0.6);
+  --line: color-mix(in srgb, var(--user-accent) 11.25%, transparent);
+}
+html[data-glass] :is(body, #root) main.phone:not(.home-minimal) {
+  background: var(--wall) !important;
+  color: var(--ink) !important;
+}
+html[data-glass] :is(body, #root) main.phone:not(.home-minimal) button svg,
+html[data-glass]
+  :is(body, #root)
+  :is(.page-screen, .app-dialog, .budget-select-window, .money-dialog)
+  button
+  svg {
+  stroke-width: 1.55;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .analysis-fixed,
+    .analysis-fixed .analysis-header,
+    .analysis-chart-block,
+    .wallet-total-row,
+    .account-wallet-balances,
+    .account-wallet-row,
+    .theme-settings,
+    .theme-live,
+    .color-circles,
+    .setting-budget,
+    .transaction-budget-choice
+  ) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .analysis-balance,
+    .wallet-total-controls strong,
+    .transaction-amount .budget-amount-display,
+    .balance-centered .budget-amount-display
+  ) {
+  color: var(--ink) !important;
+  text-shadow: var(--text-light) !important;
+  font-weight: 300 !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.analysis-balance, .wallet-total-controls, .account-wallet-row)
+  :is(small, .wallet-total-unit) {
+  color: var(--a) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  .analysis-fixed
+  .daily-expense-chart.day-chart,
+html[data-glass]
+  :is(body, #root)
+  .phone
+  .account-wallet
+  .account-wallet-balances {
+  background: var(--pad-bg) !important;
+  box-shadow: var(--pad-shadow) !important;
+  border-color: transparent !important;
+  border-radius: 23px !important;
+}
+html[data-glass]
+  :is(body, #root)
+  .analysis-fixed
+  .day-column
+  .day-bar[fill='#713142'] {
+  fill: color-mix(in srgb, var(--user-accent) 47%, #000);
+}
+html[data-glass] :is(body, #root) .analysis-fixed .day-chart stop:first-child {
+  stop-color: color-mix(in srgb, var(--user-accent) 88%, #000);
+}
+html[data-glass] :is(body, #root) .analysis-fixed .day-chart stop:last-child {
+  stop-color: color-mix(in srgb, var(--user-accent) 71%, #000);
+}
+html[data-glass]
+  :is(body, #root)
+  .analysis-fixed
+  .budget-chart-legend
+  span:nth-child(1)
+  i {
+  background: color-mix(in srgb, var(--user-accent) 82%, #000) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  .analysis-fixed
+  .budget-chart-legend
+  span:nth-child(2)
+  i {
+  background: color-mix(in srgb, var(--user-accent) 47%, #000) !important;
+}
+html[data-glass] :is(body, #root) .analysis-fixed .day-chart .day-empty {
+  stroke: color-mix(in srgb, var(--user-accent) 48%, #000);
+}
+html[data-glass]
+  :is(body, #root)
+  .analysis-fixed
+  .day-column[aria-pressed='true']
+  .day-hit {
+  stroke: color-mix(in srgb, var(--user-accent) 89%, #000);
+  fill: color-mix(in srgb, var(--user-accent) 9.65%, transparent);
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .analysis-page .analysis-category-totals button b,
+    .analysis-page .analysis-transaction-amount,
+    .wallet-total-label,
+    .account-wallet .account-wallet-row button:first-child,
+    .account-wallet-row strong,
+    .budget-funding-history h2,
+    .screen-heading h1,
+    .screen-window .screen-body,
+    .budget-editor .budget-amount-display,
+    .wallet-label,
+    .menu-item span,
+    .menu-item,
+    .entry-copy,
+    .budget-select-options button,
+    .analysis-selection-summary
+  ) {
+  color: var(--ink) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .account-wallet .budget-funding-history,
+    .analysis-transaction,
+    .account-wallet .account-wallet-row,
+    .analysis-page .analysis-category-totals button,
+    .analysis-page .analysis-list-toolbar
+  ) {
+  border-color: var(--line) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .wallet-total-row .wallet-total-controls button,
+    .analysis-header .budget-picker-trigger,
+    .account-wallet .account-edit,
+    .menu-item svg,
+    .budget-screen .screen-heading svg,
+    .screen-window .back-button,
+    .budget-screen .daily-limit b,
+    .budget-select-window header button,
+    .analysis-page .operation-day-heading,
+    .transaction-budget-choice button
+  ) {
+  color: var(--a) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .analysis-periods button,
+    .wallet-currency-choice button,
+    .analysis-page .date-trigger,
+    .category-tiles > button,
+    .budget-period-presets button,
+    .page-screen .picker-button,
+    .policy-inline button,
+    .budget-select-options button,
+    .screen-window .date-trigger,
+    .currency-select-buttons button
+  ) {
+  color: var(--sub) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .analysis-page .date-trigger,
+    .screen-window .date-trigger,
+    .budget-editor .picker-button,
+    .screen-window
+      input:not([data-money-edit]):not([type='checkbox']):not(
+        [type='radio']
+      ):not([type='color']),
+    .analysis-search input,
+    .screen-body textarea
+  ) {
+  background: color-mix(
+    in srgb,
+    var(--user-accent) 4.89%,
+    transparent
+  ) !important;
+  box-shadow: var(--thin) !important;
+  color: var(--ink) !important;
+  border-color: transparent !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .analysis-periods,
+    .wallet-currency-choice,
+    .category-tiles,
+    .budget-period-presets,
+    .policy-inline,
+    .budget-select-options,
+    .currency-select-buttons,
+    .picker-options,
+    .budget-editor
+  )
+  button[aria-pressed='true'],
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .chip.selected,
+    .picker-options .chosen,
+    .picker-options [aria-selected='true']
+  ) {
+  color: var(--a) !important;
+  background: var(--picked) !important;
+  box-shadow: var(--active-shadow) !important;
+  border-color: transparent !important;
+}
+html[data-glass]
+  :is(body, #root)
+  .phone.view-more
+  :is(
+    button.menu-item,
+    .theme-settings,
+    .color-circles,
+    .theme-live,
+    .theme-slots,
+    .language-settings-icon,
+    .share-app-icon,
+    .update-section,
+    details > summary
+  ) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--sub) !important;
+}
+html[data-glass] :is(body, #root) .phone.view-more .menu-item svg,
+html[data-glass]
+  :is(body, #root)
+  .phone.view-more
+  button.language-settings-icon
+  svg,
+html[data-glass] :is(body, #root) .phone.view-more .share-app-icon svg {
+  color: var(--a) !important;
+}
+html[data-glass] :is(body, #root) .phone.view-more .menu-item:active {
+  background: var(--picked) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .page-screen,
+    .picker-overlay,
+    .wheel-overlay,
+    .category-editor-overlay,
+    .budget-select-overlay,
+    .color-overlay
+  ) {
+  background-color: var(--veil) !important;
+}
+html[data-glass] :is(body, #root) :is(.app-dialog, .money-dialog)::backdrop {
+  background: var(--veil) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(
+    .page-screen .screen-window,
+    .money-dialog,
+    .app-dialog,
+    .budget-select-window,
+    .picker-overlay > section,
+    .wheel-overlay > section,
+    .category-editor-overlay > section,
+    .color-overlay > section
+  ) {
+  background: var(--sheet) !important;
+  box-shadow:
+    inset 0 1px color-mix(in srgb, var(--user-accent) 17.88%, transparent),
+    0 20px 60px rgb(0 0 0 / 0.3333333333333333) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--user-accent) 7.37%,
+    transparent
+  ) !important;
+  color: var(--ink) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.screen-window, .money-dialog, .app-dialog, .budget-select-window)
+  :is(.screen-heading, h1, h2, h3, header, .wallet-label, .field label) {
+  color: var(--ink) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.app-dialog, .money-dialog, .screen-window, .budget-select-window)
+  :is(.back-button, header button:not(.primary), .confirm-cancel) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--a) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.screen-window, .money-dialog, .app-dialog)
+  button:is(.save-circle, .save-top, .primary.full):not(.delete-top) {
+  background: var(--action) !important;
+  color: var(--on) !important;
+  border-color: transparent !important;
+  border-radius: 50px !important;
+  box-shadow:
+    0 2px 15px color-mix(in srgb, var(--user-accent) 10.61%, transparent),
+    inset 0 1px #fff6 !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.screen-window, .money-dialog, .app-dialog)
+  button:is(.save-circle, .save-top, .primary.full):not(.delete-top)
+  svg {
+  color: var(--on) !important;
+  stroke-width: 3 !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.transaction-delete, .delete-top, .error, .budget-warning, .danger) {
+  color: var(--danger) !important;
+}
+html[data-glass] :is(body, #root) .transaction-delete {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html[data-glass] :is(body, #root) :is(.money-dialog, .screen-window) .wimm-pad {
+  background: var(--pad-bg) !important;
+  box-shadow: var(--pad-shadow) !important;
+  border-radius: 25px !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.money-dialog, .screen-window)
+  .wimm-pad
+  button[data-key] {
+  font: 300 31px/1 var(--key) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  border-radius: 0 !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.money-dialog, .screen-window)
+  .wimm-pad
+  button[data-key]:is(:nth-child(4n), [data-key='='], [data-key='⌫']) {
+  font-weight: 500 !important;
+  color: var(--op-fg) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.money-dialog, .screen-window)
+  .wimm-pad
+  button[data-key]:nth-child(4n) {
+  box-shadow: inset 1px 0
+    color-mix(in srgb, var(--user-accent) 16.19%, transparent) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  :is(.money-dialog, .screen-window)
+  .money-line
+  input[data-money-edit] {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+}
+html[data-glass] :is(body, #root) .money-line .wimm-value {
+  border-color: var(--a) !important;
+}
+html[data-glass] :is(body, #root) .wimm-pad button[data-key]:enabled:active,
+html[data-glass]
+  :is(body, #root)
+  .phone.home-minimal
+  .wimm-pad
+  button[data-key]:enabled:active {
+  background: color-mix(
+    in srgb,
+    var(--user-accent) 12.52%,
+    transparent
+  ) !important;
+  color: #fff !important;
+}
+html[data-glass] :is(body, #root) .home-top .budget-number.over-budget span {
+  color: var(--danger) !important;
+}
+html[data-glass] :is(body, #root) .quick-expense .save-circle:disabled {
+  opacity: 0.4 !important;
+}
+
+html[data-glass]
+  #root
+  .phone.view-stats
+  .analysis-page
+  :is(.analysis-fixed, .analysis-header, .analysis-chart-block) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html[data-glass] #root .phone.view-stats .analysis-transaction b {
+  color: var(--ink) !important;
+}
+html[data-glass] #root .phone.view-stats .analysis-transaction small {
+  color: var(--sub) !important;
+}
+html[data-glass] #root .phone.view-more .update-section .menu-item:disabled {
+  opacity: 0.9 !important;
+  color: var(--sub) !important;
+}
+html[data-glass]
+  body
+  .screen-window
+  .transaction-editor
+  .category-tiles
+  button
+  small {
+  text-wrap: balance;
+}
+@supports not (-webkit-touch-callout: none) {
+  html[data-glass] #root .phone.home-minimal .home-day h2 {
+    line-height: 15.9375px !important;
+  }
+}
+html[data-glass]
+  body
+  .screen-window
+  .transaction-editor
+  .category-tiles
+  button[aria-pressed='false']
+  :is(svg, small) {
+  color: var(--sub) !important;
+}
+html[data-glass]
+  body
+  .screen-window
+  .transaction-editor
+  .category-tiles
+  button[aria-pressed='true']
+  :is(svg, small) {
+  color: var(--a) !important;
+}
+html[data-glass]
+  body
+  .screen-window
+  .transaction-editor
+  .category-tiles
+  button[aria-pressed='true'] {
+  box-shadow: var(--active-shadow) !important;
+  background: var(--picked) !important;
+}
+html[data-glass]
+  body
+  .screen-window
+  .screen-heading
+  button.transaction-delete
+  svg {
+  color: var(--danger) !important;
+}
+html[data-glass]
+  :is(body, #root)
+  .app-dialog.delete-confirm
+  .row
+  button.primary.save-circle:not(.delete-top) {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--user-accent) 89%, #000),
+    color-mix(in srgb, var(--user-accent) 68%, #000)
+  ) !important;
+}
+html[data-glass]
+  body
+  :is(.screen-window, .money-dialog)
+  button:focus:not(:focus-visible) {
+  outline-color: transparent !important;
+}
+html[data-glass] body .budget-editor .date-trigger {
+  border-radius: 14px !important;
+}
+html[data-glass] body .page-screen .budget-editor .budget-amount-display {
+  font-weight: 300 !important;
+}
+html[data-glass]
+  #root
+  .phone.home-minimal
+  .home-top
+  .budget-number.over-budget
+  span {
+  color: var(--danger) !important;
+}
+html[data-glass] #root .phone .done-toast {
+  background: color-mix(
+    in srgb,
+    var(--user-bg) 94.85%,
+    var(--user-accent)
+  ) !important;
+  color: color-mix(in srgb, var(--user-accent) 90%, #000) !important;
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--user-bg) 94.85%, var(--user-accent)),
+    0 0 0 9px color-mix(in srgb, var(--user-accent) 22.19%, transparent),
+    0 4px 19px rgb(0 0 0 / 0.6) !important;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+html[data-glass] body {
+  --mut: #bcbcbc;
+  --guide: #ffffff30;
+  --bg: var(--user-bg);
+  --a: var(--user-accent);
+  --ink: #fafafa;
+  --sub: #d1d1d1;
+  --on: #090909;
+  --shine: #fff;
+  --line: #ffffff22;
+  --tone: #ffffff17;
+  --title: var(--a);
+  --danger: var(--a);
+  --wall:
+    radial-gradient(
+      ellipse 76% 42% at 41% -8%,
+      color-mix(in srgb, var(--a) 10%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      116deg,
+      var(--bg) 18%,
+      color-mix(in srgb, var(--a) 14%, var(--bg)) 36%,
+      color-mix(in srgb, var(--a) 5%, var(--bg)) 52%,
+      var(--bg) 78%
+    );
+  --pad-bg: linear-gradient(130deg, #ffffff1c, #ffffff06);
+  --pad-shadow: inset 0 1px #fff3, inset 0 -1px #fff1, 0 10px 25px #0002;
+  --sheet: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--a) 14%, var(--bg)),
+    color-mix(in srgb, var(--a) 4%, var(--bg))
+  );
+  --veil: #0008;
+  --picked: color-mix(in srgb, var(--a) 10%, transparent);
+  --active-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 50%, transparent);
+  --action: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--a) 55%, white),
+    var(--a)
+  );
+  --op-fg: var(--a);
+  --track: #ffffff18;
+  --halo: 0 0 16px color-mix(in srgb, var(--a) 30%, transparent);
+  --text-light: 0 0 20px #ffffff20;
+}
+html:root #root .phone.view-stats .analysis-header .analysis-periods {
+  max-width: none !important;
+  gap: 2px;
+}
+html:root #root .phone.view-stats .analysis-header .analysis-periods button {
+  flex: 1;
+  width: auto !important;
+  min-width: 0 !important;
+  font:
+    550 13px/1.15 -apple-system,
+    'Segoe UI',
+    sans-serif !important;
+  white-space: nowrap;
+  padding: 0 !important;
+  letter-spacing: -0.03em;
+  border-radius: 24px !important;
+  border: none !important;
+  min-height: 44px !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-header
+  .analysis-periods
+  button[aria-pressed='true'] {
+  background: var(--a) !important;
+  color: #090909 !important;
+  box-shadow: none !important;
+}
+html:root #root .phone.view-stats .analysis-dates .date-trigger {
+  font-variant-numeric: tabular-nums;
+  border-radius: 15px !important;
+}
+html:root #root .phone.view-stats .analysis-dates > div small {
+  font:
+    500 11px/1 -apple-system,
+    'Segoe UI',
+    sans-serif !important;
+}
+html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+  min-height: 461px !important;
+  max-height: 615px;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-fixed
+  .analysis-chart-block {
+  margin-top: 0 !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-fixed
+  .analysis-header {
+  padding-bottom: 0 !important;
+}
+html:root #root .phone.view-stats .analysis-page .analysis-transaction svg {
+  color: var(--sub) !important;
+}
+html:root #root .phone.view-stats .analysis-page .analysis-category-totals svg {
+  color: var(--sub) !important;
+}
+html:root #root .phone .studio {
+  width: 100%;
+  max-width: 510px;
+  margin: auto;
+  display: grid;
+  grid-template-rows: 44px 22px minmax(168px, 1fr) 58px;
+  height: 100%;
+  font:
+    400 13px/1.2 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+html:root #root .phone .studio * {
+  box-sizing: border-box;
+}
+html:root #root .phone .studio button {
+  font: inherit;
+  color: inherit !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html:root #root .phone .studio .plotHint {
+  color: var(--mut);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px;
+}
+html:root #root .phone .studio .chart-navigation {
+  min-height: 0;
+  position: relative;
+  touch-action: none;
+  display: block !important;
+  min-width: 0;
+  overflow: visible !important;
+}
+html:root #root .phone .studio .chart-navigation * {
+  touch-action: none;
+}
+html:root #root .phone .studio .graph,
+html:root #root .phone .studio .cols,
+html:root #root .phone .studio .calendar,
+html:root #root .phone .studio .strips {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  min-width: 0;
+}
+html:root #root .phone .studio .cols {
+  display: flex;
+  justify-content: stretch;
+}
+html:root #root .phone .studio .cols button {
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+html:root #root .phone .studio time {
+  font:
+    500 12px/1 -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: var(--sub);
+  letter-spacing: -0.25px;
+  white-space: nowrap;
+}
+html:root #root .phone .studio .cols time {
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  min-width: 40px;
+  height: 29px;
+}
+html:root #root .phone .studio .cols button[aria-pressed='true'] time {
+  background: var(--a);
+  color: #080808;
+}
+html:root
+  #root
+  .phone
+  .studio
+  .chart-navigation
+  button:is([aria-pressed='true'], :active) {
+  background: var(--picked) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--active-shadow) !important;
+}
+html:root #root .phone .studio .facts {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  box-shadow: inset 0 -1px #ffffff24;
+}
+html:root #root .phone .studio .facts div:nth-child(2) {
+  text-align: center;
+}
+html:root #root .phone .studio .facts div:last-child {
+  text-align: right;
+}
+html:root #root .phone .studio .facts span {
+  font-size: 12px;
+  color: var(--sub);
+  display: block;
+}
+html:root #root .phone .studio .facts b {
+  font-size: clamp(14px, 4.2vw, 18px);
+  font-weight: 550;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+html:root #root .phone .studio .facts div:nth-child(2) b {
+  color: var(--a);
+}
+html:root #root .phone .studio .visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  font-size: 12px;
+  width: 100%;
+}
+html:root #root .phone .studio .visual b {
+  font-weight: 600;
+  font-size: 13px;
+}
+html:root #root .phone .studio .visual svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 86px;
+}
+html:root #root .phone .studio .visual span {
+  color: var(--sub);
+}
+html:root #root .phone .studio .ladder {
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1;
+  min-height: 0;
+  gap: 2px;
+  width: 54%;
+  max-width: 44px;
+}
+html:root #root .phone .studio .ladder i {
+  display: block;
+  flex: 1;
+  border-radius: 1px;
+  background: linear-gradient(
+    to right,
+    var(--a) var(--amount),
+    var(--guide) var(--amount)
+  );
+}
+html:root #root .phone .studio .ladder i:nth-child(11) {
+  margin-bottom: 3px;
+}
+html:root #root .phone .studio .calendar {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 5px;
+  padding: 3px 0;
+}
+html:root #root .phone .studio .calkey {
+  align-self: center;
+  text-align: center;
+  line-height: 1.6;
+}
+html:root #root .phone .studio .strips {
+  display: flex;
+  gap: 10px;
+}
+html:root #root .phone .studio .wheel {
+  align-self: center;
+  width: 40%;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+html:root #root .phone.view-more .theme-settings summary .accent-label {
+  font-size: 13px;
+  color: var(--ink);
+  padding-left: 6px;
+}
+html:root #root .phone.view-more .theme-settings summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 360px) {
+  html:root #root .phone .studio .cols time {
+    min-width: 0;
+    font-size: 11px;
+    width: 100%;
+  }
+  html:root #root .phone .studio .facts b {
+    font-size: 13px;
+  }
+  html:root #root .phone.view-stats .analysis-header .analysis-periods button {
+    font-size: 11px !important;
+  }
+}
+@media (max-height: 589px) {
+  html:root #root .phone.view-stats .analysis-page {
+    display: block !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+    height: 505px !important;
+    min-height: 505px !important;
+  }
+  html:root #root .phone.view-stats .analysis-page .analysis-records {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+  background: none !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-fixed
+  :is(
+    .analysis-periods,
+    .analysis-heading-row,
+    .analysis-dates,
+    .analysis-header
+  ) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+html:root #root .phone .studio :is(b, strong) {
+  color: var(--ink) !important;
+}
+html:root #root .phone .studio .facts div:nth-child(2) b {
+  color: var(--a) !important;
+}
+html:root
+  #root
+  .phone.view-more
+  details.theme-settings.theme-live.theme-slots[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  padding: 22px !important;
+  margin: auto !important;
+  width: min(340px, calc(100vw - 32px)) !important;
+  height: max-content !important;
+  max-height: 90dvh !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px !important;
+  background: var(--sheet, #ededed) !important;
+  box-shadow: 0 0 0 100vmax #000b !important;
+  z-index: 100 !important;
+  border-radius: 26px !important;
+  border: 1px solid #ffffff28 !important;
+  transform: none !important;
+}
+html:root
+  #root
+  .phone.view-more
+  details.theme-settings.theme-live.theme-slots[open]
+  > :is(summary, div) {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+html:root
+  #root
+  .phone.view-more
+  details.theme-settings.theme-live.theme-slots[open]
+  > .fixed-palettes {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  justify-items: center;
+  gap: 10px 2px !important;
+}
+html:root
+  #root
+  .phone.view-more
+  details.theme-settings.theme-live.theme-slots[open]
+  > .fixed-palettes
+  button {
+  width: 44px !important;
+  height: 44px !important;
+}
+html:root
+  #root
+  .phone.view-more
+  details.theme-settings.theme-live.theme-slots[open]
+  > .palette-command-row {
+  order: 4;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+}
+html:root
+  #root
+  .phone.view-more
+  details.theme-settings.theme-live.theme-slots[open]
+  :is(.save-circle, .palette-refresh) {
+  position: static !important;
+  transform: none !important;
+}
+html:not([data-glass]) body {
+  --ink: #151515;
+  --a: #171717;
+  --guide: #0004;
+  --mut: #353535;
+  --bg: var(--user-bg);
+  --sub: #262626;
+  --picked: #0001;
+  --active-shadow: inset 0 0 0 2px #111;
+}
+html:not([data-glass])
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-header
+  .analysis-periods
+  button[aria-pressed='true'],
+html:not([data-glass])
+  #root
+  .phone
+  .studio
+  .cols
+  button[aria-pressed='true']
+  time {
+  color: white !important;
+}
+
+html:root #root .phone.view-stats .analysis-page .analysis-fixed::before,
+html:root #root .phone.view-stats .analysis-page .analysis-fixed::after {
+  display: none !important;
+}
+html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+  overflow-x: clip !important;
+}
+html:root #root .phone .studio .plotHint {
+  font-size: 12px;
+}
+
+html:root #root .phone.view-stats:has(.wheel-overlay) .bottom-nav,
+html:root #root .phone.view-more:has(details.theme-settings[open]) .bottom-nav {
+  visibility: hidden !important;
+}
+html:root #root .phone.view-stats .analysis-header .analysis-dates > div small {
+  font-size: 12px !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-fixed
+  .analysis-header
+  .analysis-dates
+  > div
+  span {
+  font-size: 28px !important;
+}
+
+html:root #root .phone .studio .chart-navigation button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--a) !important;
+}
+html:root #root .phone .studio .chart-navigation button:focus-visible {
+  outline-offset: -2px !important;
+}
+html:root #root .phone .studio .chart-navigation:focus-visible,
+html:root #root .phone.view-stats .analysis-header button:focus-visible {
+  outline: 2px solid var(--a) !important;
+  outline-offset: -2px !important;
+}
+
+html:root #root .phone.view-stats .studio {
+  box-sizing: border-box;
+  padding-left: clamp(
+    0px,
+    calc((486px + env(safe-area-inset-top, 0px) - 58dvh) *44),
+    44px
+  );
+}
+@media (max-height: 835px), (max-width: 365px) {
+  html:root #root .phone .studio .cols time {
+    min-width: 0;
+    width: 100%;
+    font-size: 11px;
+  }
+  html:root #root .phone .studio .plotHint {
+    font-size: 11px;
+  }
+  html:root #root .phone .studio .visual b {
+    font-size: 12px;
+  }
+  html:root #root .phone .studio .facts b {
+    font-size: 14px;
+  }
+}
+@media (max-height: 589px) {
+  html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+    padding-left: 49px !important;
+  }
+  html:root #root .phone.view-stats .studio {
+    padding-left: 0 !important;
+  }
+}
+
+html:not([data-glass])
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-records
+  :is(
+    .analysis-selection-summary,
+    .analysis-category-totals,
+    .analysis-transaction,
+    .analysis-list-toolbar,
+    .operation-day-heading
+  ),
+html:not([data-glass])
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-records
+  :is(
+    .analysis-selection-summary,
+    .analysis-category-totals,
+    .analysis-transaction,
+    .analysis-list-toolbar,
+    .operation-day-heading
+  )
+  * {
+  color: var(--ink) !important;
+}
+html:not([data-glass])
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-fixed
+  .analysis-chart-block {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html:not([data-glass]) #root .phone.view-stats nav.bottom-nav button.active,
+html:not([data-glass])
+  #root
+  .phone.view-stats
+  nav.bottom-nav
+  button.active
+  svg {
+  color: var(--ink) !important;
+}
+
+html:root #root .phone .home-day h2 .allWallets {
+  color: var(--sub) !important;
+}
+html:root #root .phone.view-stats {
+  --digit: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --wall: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--a) 9%, var(--user-bg)),
+    var(--user-bg) 57%
+  );
+}
+html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+  height: clamp(515px, 65dvh, 635px) !important;
+  min-height: clamp(515px, 65dvh, 635px) !important;
+  max-height: none !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-page
+  .analysis-fixed
+  .analysis-dates
+  .date-trigger {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  font: 500 16px/1 var(--digit) !important;
+  min-height: 44px !important;
+}
+html:root #root .phone.view-stats .analysis-header .analysis-dates > div small {
+  position: static !important;
+  transform: none !important;
+  white-space: nowrap;
+}
+html:root #root .phone.view-stats .analysis-header .analysis-periods button {
+  border-radius: 5px !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .analysis-header
+  .analysis-periods
+  button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--a) 14%, transparent) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+html:root #root .phone.view-stats .studio {
+  grid-template-rows: 24px minmax(168px, 1fr) 58px;
+  height: 100%;
+  padding-left: clamp(30px, calc(58px - 5vw), 40px);
+}
+html:root #root .phone.view-stats .studio .ladder {
+  width: 69%;
+  gap: 4px;
+}
+html:root #root .phone.view-stats .studio .ladder i {
+  border-radius: 0;
+}
+html:root #root .phone.view-stats .studio .ladder i:nth-child(11) {
+  margin-bottom: 6px;
+}
+html:root #root .phone.view-stats .studio .no-plan .ladder {
+  visibility: hidden;
+}
+html:root #root .phone.view-stats .studio .over > span:last-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+html:root #root .phone.view-stats .studio .visual {
+  padding: 6px 0 5px;
+  gap: 7px;
+}
+html:root #root .phone.view-stats .studio .visual b {
+  font: 550 13px/17px var(--digit);
+  letter-spacing: -0.01em;
+}
+html:root #root .phone.view-stats .studio .facts b,
+html:root #root .phone.view-stats .analysis-balance {
+  font-family: var(--digit) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:root #root .phone.view-stats .studio .facts b {
+  font-size: clamp(13px, 4vw, 17px);
+  font-weight: 600;
+}
+html:root
+  #root
+  .phone.view-stats
+  .studio
+  .chart-navigation
+  button[aria-pressed='true'] {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html:root
+  #root
+  .phone.view-stats
+  .studio
+  .cols
+  button[aria-pressed='true']
+  time {
+  font-weight: 700;
+}
+html:root #root .phone .entry-money,
+html:root #root .phone.view-savings .wallet-total-row b {
+  font-family:
+    'Cascadia Mono', 'SFMono-Regular', Consolas, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+html:not([data-glass]) body {
+  --wall: var(--user-bg);
+}
+@media (max-height: 700px) {
+  html:root #root .phone.view-stats .analysis-page .analysis-fixed {
+    height: 475px !important;
+    min-height: 475px !important;
+  }
+}
+@media (max-height: 589px) {
+  html:root #root .phone.view-stats .studio {
+    padding-left: 8px !important;
+  }
+}
+@media (max-width: 365px) {
+  html:root #root .phone.view-stats .studio .visual b {
+    font-size: 11px;
+  }
+  html:root #root .phone.view-stats .studio .cols time {
+    font-size: 10px;
+  }
+}
