@@ -1174,7 +1174,8 @@ html:root
 }
 html:root #root .phone .studio .facts {
   display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
+  gap: 4px;
   align-items: center;
   box-shadow: inset 0 -1px #ffffff24;
 }
@@ -1192,8 +1193,9 @@ html:root #root .phone .studio .facts span {
 html:root #root .phone .studio .facts b {
   font-size: clamp(14px, 4.2vw, 18px);
   font-weight: 550;
-  line-height: 1.45;
-  white-space: nowrap;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 html:root #root .phone .studio .facts div:nth-child(2) b {
   color: var(--a);
@@ -1437,7 +1439,7 @@ html:root #root .phone .studio .plotHint {
   font-size: 12px;
 }
 
-html:root #root .phone.view-stats:has(.wheel-overlay) .bottom-nav,
+html:root body:has(> .wheel-overlay) #root .phone.view-stats .bottom-nav,
 html:root #root .phone.view-more:has(details.theme-settings[open]) .bottom-nav {
   visibility: hidden !important;
 }
@@ -1610,7 +1612,10 @@ html:root #root .phone.view-stats .studio .ladder i {
 html:root #root .phone.view-stats .studio .ladder i:nth-child(11) {
   margin-bottom: 6px;
 }
-html:root #root .phone.view-stats .studio .no-plan .ladder {
+html:root #root .phone.view-stats .studio .by-amount .ladder i:nth-child(11) {
+  margin-bottom: 0;
+}
+html:root #root .phone.view-stats .studio .no-rate .ladder {
   visibility: hidden;
 }
 html:root #root .phone.view-stats .studio .over > span:last-child {
@@ -1624,6 +1629,16 @@ html:root #root .phone.view-stats .studio .visual {
 html:root #root .phone.view-stats .studio .visual b {
   font: 550 13px/17px var(--digit);
   letter-spacing: -0.01em;
+}
+html:root #root .phone.view-stats .studio .facts b.long-value {
+  display: block;
+  font-size: 13px;
+  text-wrap: balance;
+}
+html:root #root .phone.view-stats .radial-day-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
 }
 html:root #root .phone.view-stats .studio .facts b,
 html:root #root .phone.view-stats .analysis-balance {

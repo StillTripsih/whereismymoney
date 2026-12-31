@@ -59,6 +59,10 @@ export function Segments({
       ),
     ),
   );
+  // A missing plan is not zero. Keep all columns on one scale and
+  // only show plan percentages for intervals that actually have a plan.
+  const byAmount = bins.some((d) => d.cost != null && d.ratio == null);
+  const peak = Math.max(0, ...bins.map((d) => d.cost ?? 0));
   const focus = bins.find((r) => r.pressed),
     summary = focus || group(days);
   function choose(i: number) {
@@ -78,18 +82,22 @@ export function Segments({
   const short = (n: number | null) =>
     n == null
       ? '—'
-      : Math.abs(n) >= 10000
-        ? fmt(Math.round(n / 100) / 10) + 'k'
-        : fmt(Math.round(n));
+      : Math.abs(n) >= 1e6
+        ? new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 }).format(n)
+        : Math.abs(n) >= 100000
+          ? fmt(Math.round(n / 1000)) + 'k'
+          : Math.abs(n) >= 10000
+            ? fmt(Math.round(n / 100) / 10) + 'k'
+            : fmt(Math.abs(n) < 10 ? n : Math.round(n));
   const money = (n: number | null) => fmt(n) + (n == null ? '' : ' ' + unit);
   const count = days.length + words(' дн.', ' d', ' дн.', ' วัน');
   const time = focus ? stamp(focus.start) : count;
-  const hint = bins.every((d) => d.plan == null)
+  const hint = byAmount
     ? words(
-        'Нет плана · расходы',
-        'Expenses · no plan',
-        'Витрати без плану',
-        'ไม่มีแผน',
+        'Высота по расходам',
+        'Height by spending',
+        'Висота за витратами',
+        'ความสูงตามรายจ่าย',
       )
     : days.length > 7
       ? words('По интервалам', 'By period', 'За періодами', 'แต่ละช่วง')
@@ -131,9 +139,12 @@ export function Segments({
         onChange={onChange}
         onSelectDay={(index) => choose(+index)}
       >
-        <div className="cols art">
+        <div className={byAmount ? 'cols art by-amount' : 'cols art'}>
           {bins.map((d, i) => {
             const t = d.ratio;
+            const fill = byAmount && d.cost != null
+              ? (peak > 0 ? (d.cost / peak) * 13 : 0)
+              : (t ?? 0) * 10;
             const label = [
               d.start === d.end
                 ? stamp(d.start)
@@ -156,7 +167,7 @@ export function Segments({
               >
                 <span
                   className={
-                    'visual ' + (t == null ? 'no-plan' : t > 1 ? 'over' : '')
+                    'visual ' + (d.cost == null ? 'no-rate' : t != null && t > 1 ? 'over' : '')
                   }
                 >
                   <b>{short(d.cost)}</b>
@@ -169,14 +180,14 @@ export function Segments({
                             '--amount':
                               Math.min(
                                 100,
-                                Math.max(0, ((t ?? 0) * 10 - j) * 100),
+                                Math.max(0, (fill - j) * 100),
                               ) + '%',
                           } as React.CSSProperties
                         }
                       />
                     ))}
                   </span>
-                  <span>{t == null ? '—' : Math.round(100 * t) + '%'}</span>
+                  <span>{t == null ? '—' : t >= 10 ? '≥1k%' : Math.round(100 * t) + '%'}</span>
                 </span>
                 <time>
                   {stamp(d.start)}
@@ -191,7 +202,9 @@ export function Segments({
         {facts.map(([label, value]) => (
           <div key={label}>
             <span>{label}</span>
-            <b>{value}</b>
+            <b className={value.length > 10 ? 'long-value' : undefined}>
+              {value.replaceAll(' ', ' ')}
+            </b>
           </div>
         ))}
       </div>

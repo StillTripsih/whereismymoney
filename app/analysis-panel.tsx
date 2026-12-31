@@ -20,11 +20,17 @@ import {
   shiftDate,
   daysBetween,
   convert,
-  money,
   symbols,
+  type Currency,
   type State,
   type Entry,
 } from '@/lib/finance';
+// Keep converted amounts at the same precision as the segmented chart.
+function money(n: number | null, currency: Currency) {
+  if (n === null) return '—';
+  return new Intl.NumberFormat(localeCode(), { maximumFractionDigits: 2 })
+    .format(Math.round(n * 100) / 100).replaceAll('\u00a0', ' ') + ' ' + symbols[currency];
+}
 export function AnalysisPanel({
   data,
   day,
@@ -90,14 +96,16 @@ export function AnalysisPanel({
   }
   const totals = data.categories
     .map((c) => {
+      let unavailable = false;
       let total = 0,
         count = 0;
       for (const e of selection.filter((e) => e.category === c.id)) {
         const n = convert(e.amount, e.currency, currency, data.rates);
-        if (n !== null) total += n;
+        if (n !== null) total += Math.round(n * 100);
+        else unavailable = true;
         count++;
       }
-      return { ...c, total, count };
+      return { ...c, total: total / 100, count, unavailable };
     })
     .filter((c) => c.count)
     .sort((a, b) => b.total - a.total);
@@ -196,6 +204,7 @@ export function AnalysisPanel({
           </div>
           <div className="analysis-dates">
             <WheelDate
+              portal
               value={bounds.start}
               label={tr('Начало периода')}
               onChange={(start) => setWindow({ start, end: bounds.end })}
@@ -209,6 +218,7 @@ export function AnalysisPanel({
               </small>
             </div>
             <WheelDate
+              portal
               value={bounds.end}
               label={tr('Конец периода')}
               onChange={(end) => setWindow({ start: bounds.start, end })}
@@ -313,13 +323,13 @@ export function AnalysisPanel({
               data-direct-action="true"
               key={c.id}
               title={categoryLabel(c)}
-              aria-label={categoryLabel(c) + ' · ' + money(c.total, currency)}
+              aria-label={categoryLabel(c) + ' · ' + money(c.unavailable ? null : c.total, currency)}
               aria-pressed={category === c.id}
               onClick={() => setCategory(category === c.id ? 'all' : c.id)}
             >
               <CatIcon category={c} color={categoryColor(c.id)} />
               <span>{categoryLabel(c)}</span>
-              <b>{money(c.total, currency)}</b>
+              <b>{money(c.unavailable ? null : c.total, currency)}</b>
             </button>
           ))}
         </div>
