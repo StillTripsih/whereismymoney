@@ -182,8 +182,15 @@ try{
    if(width===390){
      await nav('Главная');await caption.waitFor();
      await page.clock.install();
-     await choose('Travel');await page.clock.fastForward(121000);
+     await choose('Travel');
+     assert.equal(await caption.textContent(),'Travel');
+     // Flush the idle timer, then let React commit without advancing the deadline.
+     const deadline=await page.evaluate(()=>Date.now()+121000);
+     await page.clock.pauseAt(new Date(deadline));
+     await caption.filter({hasText:/^Основной бюджет$/}).waitFor({timeout:2000});
+     assert.equal(await page.evaluate(()=>Date.now()),deadline);
      assert.equal(await caption.textContent(),'Основной бюджет');
+     await page.clock.resume();
      await choose('Travel');await quick.locator('input[data-money-edit]').tap();await tapKey(quick,'4');await page.clock.fastForward(121000);
      assert.equal(await caption.textContent(),'Travel');
      await tapKey(quick,'⌫');
